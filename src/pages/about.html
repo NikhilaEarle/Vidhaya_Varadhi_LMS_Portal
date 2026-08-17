@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | VAARADHI LMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+
+<body class="bg-slate-50">
+
+  <!-- ───────────────────────── NAVBAR ───────────────────────── -->
+  <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo -->
+        <a href="../index.html" class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-2xl">
+            🎓
+          </div>
+          <span class="text-1xl font-extrabold text-blue-800 tracking-tight">VIDHYA VARADHI</span>
+        </a>
+
+        <!-- Nav links -->
+        <nav class="hidden lg:flex gap-8 font-medium text-gray-700">
+          <a href="../index.html" class="hover:text-blue-700 transition-colors">Home</a>
+          <a href="courses.html" class="hover:text-blue-700 transition-colors">Courses</a>
+          <a href="about.html" class="text-blue-700 font-semibold">About</a>
+          <a href="community.html" class="hover:text-blue-700 transition-colors">Community</a>
+          <a href="contact.html" class="hover:text-blue-700 transition-colors">Contact</a>
+        </nav>
+
+        <!-- CTA -->
+        <div class="flex items-center gap-3">
+          <a href="../auth/login.html" class="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-full font-semibold text-sm transition-colors">
+            Login
+          </a>
+          <a href="../auth/signup.html" class="border-2 border-blue-200 text-blue-700 hover:border-blue-400 px-6 py-3 rounded-full font-semibold text-sm transition-colors hidden sm:inline-flex">
+            Signup
+          </a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button class="lg:hidden text-gray-700 ml-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ───────────────────────── HERO ───────────────────────── -->
+  <section class="bg-gradient-to-br from-blue-50 via-white to-slate-100 py-28">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+        <!-- Left copy -->
+        <div>
+          <span class="inline-flex bg-blue-100 text-blue-700 px-5 py-2 rounded-full text-sm font-semibold">
+            About The Institution
+          </span>
+
+          <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mt-8 text-gray-900">
+            Where Education<br/>Meets Success
+          </h1>
+
+          <p class="text-gray-600 text-lg mt-6 leading-relaxed">
+            VAARADHI LMS empowers students with structured learning, industry-ready
+            skills, mentorship, practical projects and career growth opportunities.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mt-8">
+            <a href="courses.html" class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-4 rounded-full font-semibold transition-colors">
+              Explore Courses
+            </a>
+            <a href="../auth/login.html" class="border-2 border-blue-300 text-blue-700 hover:border-blue-500 px-8 py-4 rounded-full font-semibold transition-colors">
+              Login
+            </a>
+          </div>
+        </div>
+
+        <!-- Right feature card -->
+        <div>
+          <div class="bg-white rounded-[40px] shadow-xl p-10">
+            <!-- Tag -->
+            <p class="text-xs text-gray-400 font-semibold uppercase tracking-widest mb-6">
+              Institution + Platform &nbsp;•&nbsp; <span class="text-blue-700 normal-case tracking-normal font-bold text-sm">Academic Learning Ecosystem</span>
+            </p>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="bg-slate-50 p-6 rounded-3xl">
+                <h3 class="font-bold text-lg text-gray-900">Structured Learning</h3>
+                <p class="text-gray-500 text-sm mt-2">Module-driven learning designed for continuity and clarity.</p>
+              </div>
+              <div class="bg-slate-50 p-6 rounded-3xl">
+                <h3 class="font-bold text-lg text-gray-900">Progress Tracking</h3>
+                <p class="text-gray-500 text-sm mt-2">Students can see how learning and completion connect.</p>
+              </div>
+              <div class="bg-slate-50 p-6 rounded-3xl">
+                <h3 class="font-bold text-lg text-gray-900">Assessments</h3>
+                <p class="text-gray-500 text-sm mt-2">Assignments, quizzes, exams and project workflows.</p>
+              </div>
+              <div class="bg-slate-50 p-6 rounded-3xl">
+                <h3 class="font-bold text-lg text-gray-900">Certifications</h3>
+                <p class="text-gray-500 text-sm mt-2">Meaningful outcomes that reflect earned achievement.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── INSTITUTION OVERVIEW ───────────────────────── -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-10">
+
+        <!-- Who we are card -->
+        <div class="bg-white rounded-[32px] p-10 shadow">
+          <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+            Who We Are
+          </span>
+          <h2 class="text-4xl font-bold mt-6 text-gray-900 leading-snug">
+            Academic Excellence<br/>With Modern Learning
+          </h2>
+          <p class="text-gray-600 mt-6 leading-relaxed">
+            Our LMS combines structured learning, assessments, projects and progress
+            tracking into a single digital learning ecosystem built on the academic
+            values of CR Reddy College of Engineering.
+          </p>
+        </div>
+
+        <!-- 4 pillars grid -->
+        <div class="grid grid-cols-2 gap-5">
+          <div class="bg-white p-8 rounded-3xl shadow">
+            <h3 class="font-bold text-xl text-gray-900">Structured</h3>
+            <p class="text-gray-500 mt-3 text-sm">Module-based learning flows</p>
+          </div>
+          <div class="bg-white p-8 rounded-3xl shadow">
+            <h3 class="font-bold text-xl text-gray-900">Practical</h3>
+            <p class="text-gray-500 mt-3 text-sm">Assignments, quizzes, and projects</p>
+          </div>
+          <div class="bg-white p-8 rounded-3xl shadow">
+            <h3 class="font-bold text-xl text-gray-900">Visible</h3>
+            <p class="text-gray-500 mt-3 text-sm">Trackable progress and completion</p>
+          </div>
+          <div class="bg-white p-8 rounded-3xl shadow">
+            <h3 class="font-bold text-xl text-gray-900">Credible</h3>
+            <p class="text-gray-500 mt-3 text-sm">Institution-backed learning experience</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── STATS ───────────────────────── -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <h3 class="text-5xl font-extrabold text-blue-700">500+</h3>
+          <p class="mt-3 text-gray-500">Students</p>
+        </div>
+        <div class="text-center">
+          <h3 class="text-5xl font-extrabold text-blue-700">20+</h3>
+          <p class="mt-3 text-gray-500">Courses</p>
+        </div>
+        <div class="text-center">
+          <h3 class="text-5xl font-extrabold text-blue-700">100+</h3>
+          <p class="mt-3 text-gray-500">Projects</p>
+        </div>
+        <div class="text-center">
+          <h3 class="text-5xl font-extrabold text-blue-700">95%</h3>
+          <p class="mt-3 text-gray-500">Success Rate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── MISSION & VISION ───────────────────────── -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-10">
+
+        <div class="bg-white p-10 rounded-[32px] shadow">
+          <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+            Our Mission
+          </span>
+          <h2 class="text-4xl font-bold mt-6 text-gray-900 leading-snug">
+            Enable students to learn with clarity, consistency, and academic purpose.
+          </h2>
+          <p class="text-gray-600 mt-6 leading-relaxed">
+            The LMS exists to make learning more organized and more effective. It helps students
+            move from course discovery to lesson completion, practice, assessment, and
+            certification through a guided workflow that feels like a real academic system.
+          </p>
+        </div>
+
+        <div class="bg-white p-10 rounded-[32px] shadow">
+          <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+            Our Vision
+          </span>
+          <h2 class="text-4xl font-bold mt-6 text-gray-900 leading-snug">
+            Combine institutional rigor with digital accessibility and modern learning.
+          </h2>
+          <p class="text-gray-600 mt-6 leading-relaxed">
+            We want students to experience education that is both rooted in academic discipline
+            and strengthened by a premium digital platform built for continuous improvement,
+            practical skill development, and long-term growth.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── WHY LMS EXISTS ───────────────────────── -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+          Why This LMS Exists
+        </span>
+        <h2 class="text-4xl font-bold mt-6 text-gray-900">
+          More than course viewing. A complete academic workflow.
+        </h2>
+        <p class="text-gray-600 mt-4 leading-relaxed">
+          This LMS was created so students can go beyond passive browsing and experience
+          guided learning, structured progression, academic evaluation, project work, and
+          meaningful completion recognition inside one connected system.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-slate-50 p-8 rounded-3xl">
+          <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-2xl mb-5">🗺️</div>
+          <h3 class="font-bold text-lg text-gray-900">Guided Learning</h3>
+          <p class="text-gray-500 mt-3 text-sm leading-relaxed">Clear modules, lessons, and course navigation for steady academic progress.</p>
+        </div>
+        <div class="bg-slate-50 p-8 rounded-3xl">
+          <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-2xl mb-5">📋</div>
+          <h3 class="font-bold text-lg text-gray-900">Evaluation Flow</h3>
+          <p class="text-gray-500 mt-3 text-sm leading-relaxed">Assignments, quizzes, and project checkpoints that support real learning behavior.</p>
+        </div>
+        <div class="bg-slate-50 p-8 rounded-3xl">
+          <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-2xl mb-5">📈</div>
+          <h3 class="font-bold text-lg text-gray-900">Growth Visibility</h3>
+          <p class="text-gray-500 mt-3 text-sm leading-relaxed">Progress summaries, completion logic, and course milestones that feel earned.</p>
+        </div>
+        <div class="bg-slate-50 p-8 rounded-3xl">
+          <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-2xl mb-5">💻</div>
+          <h3 class="font-bold text-lg text-gray-900">Digital Readiness</h3>
+          <p class="text-gray-500 mt-3 text-sm leading-relaxed">A modern academic experience aligned with practical and professional growth.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───────────────────────── LEARNING HIGHLIGHTS ───────────────────────── -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="mb-14">
+        <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+          Learning Experience Highlights
+        </span>
+        <h2 class="text-4xl font-bold mt-6 text-gray-900">
+          What students gain from using the platform
+        </h2>
+        <p class="text-gray-600 mt-4 max-w-2xl leading-relaxed">
+          The learning experience is designed to feel organized, motivating, and academically
+          relevant. Students are not just consuming content — they are building knowledge,
+          practicing concepts, completing tasks, and preparing for meaningful technical growth.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="bg-white p-10 rounded-[32px] shadow">
+          <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl mb-6">🎬</div>
+          <h3 class="font-bold text-xl text-gray-900">Interactive Course Learning</h3>
+          <p class="text-gray-500 mt-4 leading-relaxed">Students move through lessons, modules, and player-based learning flows with better clarity.</p>
+        </div>
+        <div class="bg-white p-10 rounded-[32px] shadow">
+          <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl mb-6">🧪</div>
+          <h3 class="font-bold text-xl text-gray-900">Practical Assessment</h3>
+          <p class="text-gray-500 mt-4 leading-relaxed">Assignments, quizzes, and projects encourage applied understanding rather than passive reading.</p>
+        </div>
+        <div class="bg-white p-10 rounded-[32px] shadow">
+          <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl mb-6">🏆</div>
+          <h3 class="font-bold text-xl text-gray-900">Academic Confidence</h3>
+          <p class="text-gray-500 mt-4 leading-relaxed">Visible progress and completion pathways help students stay focused and motivated.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───────────────────────── INSTITUTIONAL VALUES ───────────────────────── -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+          Institutional Values
+        </span>
+        <h2 class="text-4xl font-bold mt-6 text-gray-900">
+          The principles behind the learning experience
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="border border-slate-100 bg-slate-50 p-8 rounded-3xl">
+          <div class="text-3xl mb-4">🎯</div>
+          <h3 class="font-bold text-lg text-gray-900">Academic Excellence</h3>
+          <p class="text-gray-500 mt-3 text-sm leading-relaxed">Strong fundamentals and disciplined learning form the base of student success.</p>
+        </div>
+        <div class="border border-slate-100 bg-slate-50 p-8 rounded-3xl">
+          <div class="text-3xl mb-4">💡</div>
+          <h3 class="font-bold text-lg text-gray-900">Innovation</h3>
+          <p class="text-gray-500 mt-3 text-sm leading-relaxed">Digital workflows and modern learning systems support continuous improvement.</p>
+        </div>
+        <div class="border border-slate-100 bg-slate-50 p-8 rounded-3xl">
+          <div class="text-3xl mb-4">🔧</div>
+          <h3 class="font-bold text-lg text-gray-900">Practical Learning</h3>
+          <p class="text-gray-500 mt-3 text-sm leading-relaxed">Projects, assignments, and assessments connect knowledge to application.</p>
+        </div>
+        <div class="border border-slate-100 bg-slate-50 p-8 rounded-3xl">
+          <div class="text-3xl mb-4">🚀</div>
+          <h3 class="font-bold text-lg text-gray-900">Student Empowerment</h3>
+          <p class="text-gray-500 mt-3 text-sm leading-relaxed">Better visibility, guidance, and structure help learners grow with confidence.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───────────────────────── CTA BANNER ───────────────────────── -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="bg-gradient-to-br from-blue-700 to-blue-900 rounded-[40px] p-14 text-center text-white">
+        <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">
+          Experience a connected academic platform<br class="hidden md:block"/> built for real student growth.
+        </h2>
+        <p class="mt-6 text-blue-100 text-lg max-w-2xl mx-auto leading-relaxed">
+          Explore the LMS, discover structured courses, and see how VAARADHI extends
+          its academic vision into a modern digital learning environment.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 mt-10">
+          <a href="courses.html" class="bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 rounded-full font-semibold transition-colors">
+            Explore Courses
+          </a>
+          <a href="community.html" class="border-2 border-white/40 text-white hover:border-white px-8 py-4 rounded-full font-semibold transition-colors">
+            Visit Community
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── FOOTER ───────────────────────── -->
+  <footer class="bg-gray-900 text-gray-400 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <!-- Top grid -->
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
+
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-blue-900 rounded-full flex items-center justify-center text-xl">🎓</div>
+            <span class="text-white font-extrabold text-lg">VAARADHI</span>
+          </div>
+          <p class="text-sm leading-relaxed">
+            A modern academic learning platform built for structured growth and student success.
+          </p>
+        </div>
+
+        <!-- Platform -->
+        <div>
+          <h4 class="text-white font-semibold mb-4">Platform</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="about.html" class="hover:text-white transition-colors">About</a></li>
+            <li><a href="courses.html" class="hover:text-white transition-colors">Courses</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Certifications</a></li>
+          </ul>
+        </div>
+
+        <!-- Community -->
+        <div>
+          <h4 class="text-white font-semibold mb-4">Community</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="community.html" class="hover:text-white transition-colors">Discussion Forums</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Student Groups</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Events</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h4 class="text-white font-semibold mb-4">Support</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+            <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Feedback</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-gray-800 pt-8 text-center text-sm">
+        © 2026 VAARADHI LMS Platform • All Rights Reserved
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

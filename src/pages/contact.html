@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | VIDHYA VARADHI LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #0f3460;
+    --blue-mid: #1a56db;
+    --blue-accent: #3b82f6;
+    --blue-soft: #eff6ff;
+    --ink: #0d1b2a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --white: #ffffff;
+    --surface: #f8fafc;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; }
+
+  /* ───── NAVBAR ───── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 32px;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: var(--blue-deep);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 18px;
+    color: var(--blue-deep); letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    color: var(--muted); transition: color .2s; letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--blue-mid); }
+  .nav-links a.active {
+    color: var(--blue-mid); position: relative;
+  }
+  .nav-links a.active::after {
+    content: ''; position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px; background: var(--blue-mid); border-radius: 2px;
+  }
+  .btn-login {
+    background: var(--blue-deep); color: #fff; border: none;
+    border-radius: 999px; padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: background .2s, transform .15s; letter-spacing: 0.01em;
+  }
+  .btn-login:hover { background: var(--blue-mid); transform: translateY(-1px); }
+
+  /* ───── HERO ───── */
+  .hero {
+    background: linear-gradient(160deg, #eff6ff 0%, #fff 55%, #f1f5f9 100%);
+    padding: 96px 32px 80px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, #dbeafe 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute;
+    bottom: -80px; left: -80px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, #e0f2fe 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 680px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #dbeafe; color: #1d4ed8;
+    border-radius: 999px; padding: 6px 16px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .hero-badge::before {
+    content: ''; width: 7px; height: 7px;
+    background: #2563eb; border-radius: 50%;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 800; line-height: 1.08;
+    margin-top: 24px; color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--blue-mid); position: relative;
+  }
+  .hero h1 em::after {
+    content: ''; position: absolute;
+    bottom: 4px; left: 0; right: 0;
+    height: 4px; background: #bfdbfe;
+    border-radius: 4px; z-index: -1;
+  }
+  .hero p {
+    font-size: 18px; color: var(--muted);
+    line-height: 1.7; margin-top: 20px; font-weight: 400;
+  }
+
+  /* ───── CONTACT LAYOUT ───── */
+  .contact-section {
+    max-width: 1280px; margin: 0 auto;
+    padding: 64px 32px 96px;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  /* ───── LEFT — INFO ───── */
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+
+  .info-heading {
+    font-size: 32px; font-weight: 800;
+    color: var(--ink); letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .info-subtext {
+    font-size: 15px; color: var(--muted);
+    line-height: 1.75; margin-top: 12px;
+  }
+
+  .info-cards { display: flex; flex-direction: column; gap: 16px; }
+
+  .info-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px 24px;
+    display: flex; align-items: flex-start; gap: 18px;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .info-card:hover {
+    box-shadow: 0 8px 32px rgba(15,52,96,0.1);
+    transform: translateY(-3px);
+  }
+  .info-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .info-icon.blue  { background: #dbeafe; }
+  .info-icon.green { background: #dcfce7; }
+  .info-icon.amber { background: #fef3c7; }
+  .info-icon.purple{ background: #ede9fe; }
+
+  .info-card-body h4 {
+    font-size: 15px; font-weight: 700;
+    color: var(--ink); letter-spacing: -0.01em;
+  }
+  .info-card-body p {
+    font-size: 14px; color: var(--muted);
+    margin-top: 4px; line-height: 1.6;
+  }
+  .info-card-body a {
+    color: var(--blue-mid); text-decoration: none; font-weight: 500;
+  }
+  .info-card-body a:hover { text-decoration: underline; }
+
+  /* Social row */
+  .social-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 10px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--ink); text-decoration: none;
+    cursor: pointer;
+    transition: border-color .2s, color .2s, transform .15s;
+  }
+  .social-btn:hover {
+    border-color: var(--blue-accent);
+    color: var(--blue-mid);
+    transform: translateY(-2px);
+  }
+  .social-btn span { font-size: 16px; }
+
+  /* ───── RIGHT — FORM ───── */
+  .contact-form-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 44px 40px;
+    box-shadow: 0 8px 40px rgba(15,52,96,0.07);
+  }
+  .form-header { margin-bottom: 32px; }
+  .form-header h3 {
+    font-size: 26px; font-weight: 800;
+    color: var(--ink); letter-spacing: -0.01em;
+  }
+  .form-header p {
+    font-size: 14px; color: var(--muted);
+    margin-top: 6px; line-height: 1.6;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-group label {
+    font-size: 13px; font-weight: 600;
+    color: var(--ink); letter-spacing: 0.01em;
+  }
+  .form-group label span { color: #ef4444; margin-left: 2px; }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--surface);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    resize: none;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--blue-accent);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+    background: #fff;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #94a3b8; }
+
+  .form-group textarea { height: 130px; line-height: 1.6; }
+
+  .form-check {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-top: 4px;
+  }
+  .form-check input[type="checkbox"] {
+    width: 18px; height: 18px;
+    border-radius: 5px; margin-top: 1px;
+    flex-shrink: 0; cursor: pointer;
+    accent-color: var(--blue-mid);
+  }
+  .form-check label {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.6; cursor: pointer;
+  }
+  .form-check label a {
+    color: var(--blue-mid); font-weight: 600; text-decoration: none;
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--blue-mid);
+    color: #fff; border: none;
+    border-radius: 14px;
+    padding: 16px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    letter-spacing: 0.01em;
+    display: flex; align-items: center;
+    justify-content: center; gap: 8px;
+    margin-top: 8px;
+  }
+  .btn-submit:hover {
+    background: var(--blue-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,86,219,0.3);
+  }
+  .btn-submit svg { width: 18px; height: 18px; }
+
+  /* ───── SUCCESS STATE ───── */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 48px 0;
+  }
+  .success-icon {
+    width: 72px; height: 72px;
+    background: #dcfce7;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 20px;
+  }
+  .success-state h3 {
+    font-size: 24px; font-weight: 800; color: var(--ink);
+  }
+  .success-state p {
+    color: var(--muted); font-size: 15px;
+    margin-top: 8px; line-height: 1.7;
+  }
+  .btn-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--ink); cursor: pointer;
+    margin-top: 24px;
+    transition: border-color .2s;
+  }
+  .btn-back:hover { border-color: var(--blue-accent); color: var(--blue-mid); }
+
+  /* ───── FAQ ───── */
+  .faq-section {
+    max-width: 860px; margin: 0 auto;
+    padding: 0 32px 96px;
+  }
+  .faq-heading {
+    text-align: center; margin-bottom: 40px;
+  }
+  .faq-heading h2 {
+    font-size: 36px; font-weight: 800;
+    color: var(--ink); letter-spacing: -0.02em;
+  }
+  .faq-heading p {
+    font-size: 16px; color: var(--muted);
+    margin-top: 10px;
+  }
+
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .faq-item:hover { box-shadow: 0 4px 20px rgba(15,52,96,0.07); }
+
+  .faq-question {
+    width: 100%; text-align: left;
+    background: none; border: none;
+    padding: 20px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--ink); cursor: pointer;
+    gap: 16px;
+  }
+  .faq-question .faq-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 400;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .faq-item.open .faq-icon {
+    background: var(--blue-deep);
+    border-color: var(--blue-deep);
+    color: #fff;
+    transform: rotate(45deg);
+  }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height .35s ease, padding .3s ease;
+    padding: 0 24px;
+    font-size: 14px; color: var(--muted);
+    line-height: 1.75;
+  }
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+    padding: 0 24px 20px;
+  }
+
+  /* ───── MAP STRIP ───── */
+  .map-section {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+  .map-strip {
+    border-radius: 28px; overflow: hidden;
+    border: 1px solid var(--border);
+    height: 320px;
+    background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 50%, #ede9fe 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .map-placeholder {
+    text-align: center; z-index: 1;
+  }
+  .map-placeholder .map-pin {
+    font-size: 48px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .map-placeholder h3 {
+    font-size: 20px; font-weight: 700;
+    color: var(--blue-deep); margin-top: 12px;
+  }
+  .map-placeholder p {
+    font-size: 14px; color: var(--muted); margin-top: 4px;
+  }
+  .map-placeholder a {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 16px;
+    background: var(--blue-deep); color: #fff;
+    border-radius: 999px; padding: 10px 22px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .map-placeholder a:hover { background: var(--blue-mid); }
+
+  /* ───── CTA ───── */
+  .cta-wrap { padding: 0 32px 96px; }
+  .cta-inner {
+    max-width: 1280px; margin: 0 auto;
+    background: var(--blue-deep);
+    border-radius: 40px; padding: 80px 64px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-inner::before {
+    content: ''; position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(59,130,246,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner::after {
+    content: ''; position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner h2 {
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 800; color: #fff;
+    letter-spacing: -0.02em; line-height: 1.1;
+    position: relative; z-index: 1;
+  }
+  .cta-inner p {
+    font-size: 18px; color: #bfdbfe;
+    margin-top: 16px; position: relative; z-index: 1;
+  }
+  .cta-btns {
+    display: flex; gap: 16px; justify-content: center;
+    margin-top: 40px; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .btn-cta-primary {
+    background: #fff; color: var(--blue-deep);
+    border: none; border-radius: 999px;
+    padding: 15px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    display: inline-block;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-cta-ghost {
+    background: transparent; color: #fff;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 999px; padding: 15px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    display: inline-block;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-cta-ghost:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); }
+
+  /* ───── FOOTER ───── */
+  footer { background: #0d1b2a; color: #cbd5e1; }
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 72px 32px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand p {
+    color: #64748b; font-size: 14px;
+    line-height: 1.7; margin-top: 12px; max-width: 260px;
+  }
+  .footer-logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 20px;
+    color: #fff; letter-spacing: 0.04em;
+  }
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: #f1f5f9; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    font-size: 14px; color: #64748b;
+    margin-bottom: 10px; cursor: pointer;
+    transition: color .2s;
+  }
+  .footer-col ul li:hover { color: #cbd5e1; }
+  .footer-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center; padding-top: 28px;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 13px; color: #475569; }
+
+  /* ───── ANIMATIONS ───── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner > * { animation: fadeUp .6s ease both; }
+  .hero-inner > *:nth-child(1) { animation-delay: .05s; }
+  .hero-inner > *:nth-child(2) { animation-delay: .15s; }
+  .hero-inner > *:nth-child(3) { animation-delay: .25s; }
+  .contact-info { animation: fadeUp .6s ease .1s both; }
+  .contact-form-wrap { animation: fadeUp .6s ease .2s both; }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 900px) {
+    .contact-section { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 72px 20px 60px; }
+    .contact-section { padding: 48px 20px 72px; }
+    .cta-inner { padding: 60px 28px; }
+    .cta-wrap, .faq-section, .map-section { padding-left: 20px; padding-right: 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-form-wrap { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ NAVBAR ══════════════════ -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="logo">
+      <div class="logo-icon">🎓</div>
+      <span class="logo-text">VIDHYA VARADHI</span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="../auth/login.html" class="btn-login">Login</a>
+  </div>
+</header>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Get In Touch</span>
+    <h1>We'd Love To <em>Hear</em> From You</h1>
+    <p>Have a question about courses, enrollment, or anything else?<br>Our team is ready to help — reach out anytime.</p>
+  </div>
+</section>
+
+<!-- ══════════════════ CONTACT LAYOUT ══════════════════ -->
+<div class="contact-section">
+
+  <!-- LEFT — Contact Info -->
+  <div class="contact-info">
+    <div>
+      <h2 class="info-heading">Let's Start a Conversation</h2>
+      <p class="info-subtext">Whether you're a student, institution, or employer — we're here to help you find what you need from VIDHYA VARADHI.</p>
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon blue">📍</div>
+        <div class="info-card-body">
+          <h4>Our Office</h4>
+          <p>VIDHYA VARADHI LMS, Innovation Hub<br>Hyderabad, Telangana — 500081, India</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon green">📧</div>
+        <div class="info-card-body">
+          <h4>Email Us</h4>
+          <p>General: <a href="mailto:support@vaaradhi.com">support@vaaradhi.com</a></p>
+          <p>Admissions: <a href="mailto:admissions@vaaradhi.com">admissions@vaaradhi.com</a></p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon amber">📞</div>
+        <div class="info-card-body">
+          <h4>Call Us</h4>
+          <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+          <p style="margin-top:2px;font-size:13px;">Mon – Sat, 9 AM to 6 PM IST</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon purple">⚡</div>
+        <div class="info-card-body">
+          <h4>Quick Response</h4>
+          <p>We typically respond within <strong style="color:var(--ink)">2–4 hours</strong> on weekdays. Expect a reply same day.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:12px;letter-spacing:0.04em;text-transform:uppercase;">Follow Us</p>
+      <div class="social-row">
+        <a href="#" class="social-btn"><span>𝕏</span> Twitter</a>
+        <a href="#" class="social-btn"><span>in</span> LinkedIn</a>
+        <a href="#" class="social-btn"><span>▶</span> YouTube</a>
+        <a href="#" class="social-btn"><span>📸</span> Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT — Form -->
+  <div class="contact-form-wrap" id="formWrap">
+    <div class="form-header">
+      <h3>Send Us a Message</h3>
+      <p>Fill in the form below and we'll get back to you as soon as possible.</p>
+    </div>
+
+    <div id="contactForm">
+      <div class="form-row" style="margin-bottom:16px;">
+        <div class="form-group">
+          <label>First Name <span>*</span></label>
+          <input type="text" id="firstName" placeholder="Ravi">
+        </div>
+        <div class="form-group">
+          <label>Last Name <span>*</span></label>
+          <input type="text" id="lastName" placeholder="Kumar">
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-bottom:16px;">
+        <div class="form-group">
+          <label>Email Address <span>*</span></label>
+          <input type="email" id="email" placeholder="ravi@email.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210">
+        </div>
+      </div>
+
+      <div class="form-group full" style="margin-bottom:16px;">
+        <label>Subject <span>*</span></label>
+        <select id="subject">
+          <option value="">Select a subject…</option>
+          <option>Course Enrollment</option>
+          <option>Admissions & Eligibility</option>
+          <option>Fee & Payment Plans</option>
+          <option>Technical Support</option>
+          <option>Partnership / Institution</option>
+          <option>Certificates & Results</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group full" style="margin-bottom:16px;">
+        <label>Your Message <span>*</span></label>
+        <textarea id="message" placeholder="Write your message here — the more detail you share, the better we can help you…"></textarea>
+      </div>
+
+      <div class="form-check" style="margin-bottom:20px;">
+        <input type="checkbox" id="agree">
+        <label for="agree">I agree to the <a href="#">Privacy Policy</a> and consent to VIDHYA VARADHI contacting me regarding my enquiry.</label>
+      </div>
+
+      <button class="btn-submit" onclick="handleSubmit()">
+        Send Message
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Success state -->
+    <div class="success-state" id="successState">
+      <div class="success-icon">✅</div>
+      <h3>Message Sent!</h3>
+      <p>Thanks for reaching out. Our team will get back to you within 2–4 hours on weekdays.</p>
+      <button class="btn-back" onclick="resetForm()">← Send Another Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ MAP ══════════════════ -->
+<div class="map-section">
+  <div class="map-strip">
+    <div class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <h3>VIDHYA VARADHI — Hyderabad</h3>
+      <p>Innovation Hub, Telangana, India — 500081</p>
+      <a href="https://maps.google.com" target="_blank">
+        Open in Google Maps →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ FAQ ══════════════════ -->
+<div class="faq-section">
+  <div class="faq-heading">
+    <h2>Frequently Asked Questions</h2>
+    <p>Quick answers to the most common questions from our learners.</p>
+  </div>
+
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I enroll in a course?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Enrolling is simple — browse our courses page, select your program, and click Enroll. You'll be prompted to create an account or log in, then complete payment to gain immediate access.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Are there any prerequisites for the courses?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Most beginner courses have no prerequisites. For advanced tracks like AI &amp; ML or Cloud &amp; DevOps, a basic understanding of programming is recommended. Each course page clearly lists its requirements.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What is the refund policy?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        We offer a full refund within 7 days of purchase, provided you haven't completed more than 20% of the course. Contact support@vaaradhi.com to initiate a refund request.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Will I receive a certificate on completion?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Yes! Every course on VIDHYA VARADHI includes a verifiable digital certificate upon successful completion of all modules and the final assessment. You can share it on LinkedIn or download it as a PDF.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can I access courses on mobile?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Absolutely. Our platform is fully responsive and works smoothly on mobile, tablet, and desktop. You can pause and resume lessons at any time across all your devices.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Do you offer institutional or group pricing?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Yes, we work with colleges, universities, and corporate teams. Reach out to admissions@vaaradhi.com with your institution details and we'll share our tailored pricing and partnership options.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<div class="cta-wrap">
+  <div class="cta-inner">
+    <h2>Ready To Start Learning?</h2>
+    <p>Join thousands of students building real skills with VIDHYA VARADHI.</p>
+    <div class="cta-btns">
+      <a href="../auth/signup.html" class="btn-cta-primary">Join Free Today</a>
+      <a href="courses.html" class="btn-cta-ghost">Browse All Courses</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:42px;height:42px;background:#1a56db;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;">🎓</div>
+          <span class="footer-logo-text">VIDHYA VARADHI</span>
+        </div>
+        <p>A modern digital learning platform built for students, graduates, and working professionals across India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Courses</h4>
+        <ul>
+          <li>Full Stack Dev</li>
+          <li>Data Analytics</li>
+          <li>AI &amp; ML</li>
+          <li>Cloud &amp; DevOps</li>
+          <li>UI/UX Design</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li>About</li>
+          <li>Community</li>
+          <li>Contact</li>
+          <li>Careers</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Hyderabad, India</li>
+          <li>support@vaaradhi.com</li>
+          <li>+91 98765 43210</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 VIDHYA VARADHI LMS · All rights reserved</p>
+      <p>Privacy Policy · Terms of Service</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function handleSubmit() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value.trim();
+    const agree = document.getElementById('agree').checked;
+
+    if (!firstName || !email || !subject || !message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    if (!agree) {
+      alert('Please agree to the Privacy Policy to proceed.');
+      return;
+    }
+
+    document.getElementById('contactForm').style.display = 'none';
+    document.querySelector('.form-header').style.display = 'none';
+    document.getElementById('successState').style.display = 'block';
+  }
+
+  function resetForm() {
+    document.getElementById('contactForm').style.display = 'block';
+    document.querySelector('.form-header').style.display = 'block';
+    document.getElementById('successState').style.display = 'none';
+    document.getElementById('firstName').value = '';
+    document.getElementById('lastName').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('subject').value = '';
+    document.getElementById('message').value = '';
+    document.getElementById('agree').checked = false;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "student": "Mahesh",
+    "course": "Full Stack Development",
+    "issuedDate": "2026-05-20",
+    "certificateId": "CERT-2026-001"
+  }
+]

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analytics</title>
+<link rel="stylesheet" href="../styles/output.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-slate-100 p-8">
+
+<h1 class="text-4xl font-bold mb-8">
+Analytics
+</h1>
+
+<div class="bg-white p-8 rounded-2xl shadow">
+
+<canvas id="enrollmentChart"></canvas>
+
+</div>
+
+<script>
+
+new Chart(
+document.getElementById('enrollmentChart'),
+{
+type:'bar',
+data:{
+labels:['Jan','Feb','Mar','Apr','May'],
+datasets:[{
+label:'Enrollments',
+data:[50,120,180,260,320]
+}]
+}
+}
+);
+
+</script>
+
+</body>
+</html>

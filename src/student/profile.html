@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile – LMS Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sidebar-bg: #0f172a;
+      --sidebar-width: 230px;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --text-muted: #94a3b8;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --warn: #d97706;
+      --warn-light: #fffbeb;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+      font-size: 14px;
+    }
+
+    /* ── Sidebar (same as dashboard) ── */
+    aside {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--sidebar-bg);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+    .logo { padding: 22px 20px 18px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .logo-name { font-size: 17px; font-weight: 600; color: #60a5fa; letter-spacing: 0.01em; }
+    .logo-tagline { font-size: 11px; color: #475569; margin-top: 2px; }
+    nav { padding: 16px 12px; flex: 1; overflow-y: auto; }
+    .nav-section-label {
+      font-size: 10px; color: #475569; text-transform: uppercase;
+      letter-spacing: 0.1em; padding: 0 8px; margin: 14px 0 6px;
+    }
+    .nav-section-label:first-child { margin-top: 0; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border-radius: var(--radius-sm);
+      font-size: 13px; color: #94a3b8; cursor: pointer;
+      text-decoration: none; margin-bottom: 1px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-item i { font-size: 17px; flex-shrink: 0; }
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: #e2e8f0; }
+    .nav-item.active { background: var(--accent); color: #fff; }
+    .sidebar-footer { padding: 14px 16px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .user-row { display: flex; align-items: center; gap: 10px; }
+    .user-avatar { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .user-name { font-size: 13px; color: #e2e8f0; font-weight: 500; }
+    .user-role { font-size: 11px; color: #64748b; }
+
+    /* ── Main Layout ── */
+    .main-wrap { margin-left: var(--sidebar-width); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* ── Topbar ── */
+    header {
+      background: var(--bg-card); border-bottom: 1px solid var(--border);
+      padding: 0 28px; height: 64px; display: flex;
+      align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .page-title { font-size: 16px; font-weight: 600; }
+    .page-sub { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      background: var(--bg-page); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-secondary); font-size: 17px;
+      position: relative; transition: background 0.15s; text-decoration: none;
+    }
+    .icon-btn:hover { background: var(--border); }
+    .notif-dot {
+      width: 8px; height: 8px; background: #ef4444; border-radius: 50%;
+      position: absolute; top: 6px; right: 6px; border: 2px solid var(--bg-card);
+    }
+    .header-avatar { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; cursor: pointer; }
+    .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── Content ── */
+    main { padding: 28px; flex: 1; }
+
+    /* ── Profile Hero ── */
+    .profile-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .hero-banner {
+      height: 110px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+      position: relative;
+    }
+
+    .hero-banner-pattern {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.07) 1px, transparent 1px),
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 40px 40px, 60px 60px;
+    }
+
+    .edit-banner-btn {
+      position: absolute; top: 12px; right: 14px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; border-radius: var(--radius-sm);
+      padding: 5px 12px; font-size: 12px; cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      transition: background 0.15s; font-family: inherit;
+    }
+    .edit-banner-btn:hover { background: rgba(255,255,255,0.25); }
+
+    .hero-body {
+      padding: 0 28px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: flex-end;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      margin-top: -38px;
+    }
+
+    .profile-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 3px solid var(--bg-card);
+      overflow: hidden;
+      background: #dbeafe;
+      cursor: pointer;
+      position: relative;
+    }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .avatar-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      font-size: 18px; color: #fff;
+    }
+    .profile-avatar:hover .avatar-overlay { opacity: 1; }
+
+    .hero-info { padding-top: 14px; }
+
+    .name-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .profile-name { font-size: 20px; font-weight: 600; color: var(--text-primary); }
+
+    .verified-badge {
+      background: #eff6ff; color: #2563eb;
+      border: 1px solid #bfdbfe;
+      font-size: 10px; font-weight: 600;
+      padding: 2px 8px; border-radius: 4px;
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    .profile-role { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+
+    .profile-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ptag {
+      font-size: 11px; padding: 3px 10px;
+      border-radius: 4px; background: var(--bg-page);
+      border: 1px solid var(--border); color: var(--text-secondary);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .ptag i { font-size: 13px; }
+
+    .hero-actions { padding-top: 14px; display: flex; gap: 8px; align-items: flex-start; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 16px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all 0.15s; border: none; font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-outline {
+      background: var(--bg-card); color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--bg-page); color: var(--text-primary); }
+    .btn i { font-size: 15px; }
+
+    /* ── Two-col layout ── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .left-col { display: flex; flex-direction: column; gap: 20px; }
+    .right-col { display: flex; flex-direction: column; gap: 20px; }
+
+    /* ── Card ── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+
+    .edit-btn {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; color: var(--accent);
+      cursor: pointer; border: none; background: none;
+      font-family: inherit; padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+    .edit-btn:hover { background: var(--accent-light); }
+    .edit-btn i { font-size: 14px; }
+
+    /* ── Info rows ── */
+    .info-list { display: flex; flex-direction: column; gap: 0; }
+    .info-row {
+      display: flex; align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row:first-child { padding-top: 0; }
+
+    .info-icon {
+      width: 30px; height: 30px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; color: var(--text-secondary);
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    .info-content { flex: 1; min-width: 0; }
+    .info-label { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+    .info-value { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+
+    /* Editable value */
+    .editable-field {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .field-text {
+      font-size: 13px; font-weight: 500; color: var(--text-primary);
+      flex: 1; min-width: 0;
+    }
+    .field-input {
+      font-size: 13px; font-weight: 500; color: var(--text-primary);
+      border: 1px solid var(--accent); border-radius: var(--radius-sm);
+      padding: 3px 8px; background: var(--accent-light);
+      font-family: inherit; outline: none;
+      width: 100%; display: none;
+    }
+    .field-edit-icon {
+      font-size: 13px; color: var(--text-muted); cursor: pointer;
+      opacity: 0; transition: opacity 0.15s; flex-shrink: 0;
+    }
+    .info-row:hover .field-edit-icon { opacity: 1; }
+    .field-save-btn {
+      font-size: 11px; color: #fff; background: var(--accent);
+      border: none; padding: 3px 8px; border-radius: var(--radius-sm);
+      cursor: pointer; font-family: inherit; display: none;
+    }
+
+    /* ── Stats row ── */
+    .stats-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-mini-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .stat-mini-val { font-size: 22px; font-weight: 600; color: var(--text-primary); line-height: 1; }
+    .stat-mini-label { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+
+    /* ── GPA ── */
+    .gpa-block { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 10px; }
+    .gpa-num { font-size: 44px; font-weight: 600; color: var(--accent); line-height: 1; }
+    .gpa-den { font-size: 15px; color: var(--text-muted); padding-bottom: 6px; }
+    .gpa-track {
+      background: var(--bg-page); border-radius: 100px;
+      height: 7px; overflow: hidden; margin-bottom: 8px;
+    }
+    .gpa-fill {
+      height: 100%; border-radius: 100px;
+      background: var(--accent); width: 91%;
+      transition: width 1s ease;
+    }
+    .gpa-meta { font-size: 12px; color: var(--text-secondary); }
+
+    /* ── Skills ── */
+    .skill-item { margin-bottom: 13px; }
+    .skill-item:last-child { margin-bottom: 0; }
+    .skill-header { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+    .skill-name { font-weight: 500; color: var(--text-primary); }
+    .skill-pct { color: var(--text-secondary); }
+    .skill-track { background: var(--bg-page); border-radius: 100px; height: 5px; overflow: hidden; border: 1px solid var(--border); }
+    .skill-fill { height: 100%; border-radius: 100px; background: var(--accent); transition: width 0.8s ease; }
+
+    /* ── Courses ── */
+    .course-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .course-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .course-row:first-child { padding-top: 0; }
+
+    .course-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .dot-blue   { background: #2563eb; }
+    .dot-purple { background: #7c3aed; }
+    .dot-green  { background: #16a34a; }
+    .dot-amber  { background: #d97706; }
+    .dot-red    { background: #dc2626; }
+
+    .course-name-cell { font-size: 13px; font-weight: 500; }
+    .course-credits { font-size: 11px; color: var(--text-muted); }
+
+    .grade-pill {
+      font-size: 11px; font-weight: 600;
+      padding: 3px 9px; border-radius: 4px;
+      min-width: 32px; text-align: center;
+    }
+    .g-a  { background: #f0fdf4; color: #15803d; }
+    .g-b  { background: #eff6ff; color: #1d4ed8; }
+    .g-ip { background: #f5f3ff; color: #6d28d9; }
+
+    /* ── Achievements ── */
+    .achievement-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .achievement-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .achievement-item:first-child { padding-top: 0; }
+
+    .ach-icon {
+      width: 34px; height: 34px; border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+    .ach-gold   { background: #fffbeb; color: #d97706; }
+    .ach-blue   { background: #eff6ff; color: #2563eb; }
+    .ach-green  { background: #f0fdf4; color: #16a34a; }
+    .ach-purple { background: #f5f3ff; color: #7c3aed; }
+
+    .ach-title { font-size: 13px; font-weight: 500; }
+    .ach-sub   { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* ── Attendance grid ── */
+    .att-cells { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .att-cell {
+      width: 22px; height: 22px; border-radius: 4px;
+      cursor: default; transition: transform 0.1s;
+    }
+    .att-cell:hover { transform: scale(1.15); }
+    .att-p { background: #2563eb; opacity: 0.8; }
+    .att-a { background: #fef2f2; border: 1px solid #fca5a5; }
+    .att-l { background: #fffbeb; border: 1px solid #fcd34d; }
+
+    .att-legend {
+      display: flex; gap: 16px; margin-top: 12px;
+    }
+    .att-leg-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+    .att-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+    /* ── Modal overlay ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15,23,42,0.5);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 18px 22px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-title { font-size: 15px; font-weight: 600; }
+    .modal-close {
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm); cursor: pointer;
+      color: var(--text-secondary); font-size: 18px;
+      background: none; border: none; transition: background 0.15s;
+    }
+    .modal-close:hover { background: var(--bg-page); }
+
+    .modal-body { padding: 20px 22px; }
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 10px;
+    }
+
+    /* Form fields in modal */
+    .form-group { margin-bottom: 16px; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-label { font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 6px; display: block; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+    .form-textarea { resize: vertical; min-height: 80px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Status dot */
+    .status-online {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--success);
+      background: var(--success-light);
+      border: 1px solid #bbf7d0;
+      padding: 3px 10px; border-radius: 4px;
+    }
+    .status-online::before {
+      content: ''; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--success);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: #1e293b; color: #f8fafc;
+      padding: 12px 18px; border-radius: var(--radius-md);
+      font-size: 13px; display: flex; align-items: center; gap: 8px;
+      z-index: 300; transform: translateY(100px); opacity: 0;
+      transition: all 0.3s; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast i { font-size: 16px; color: #4ade80; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .profile-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 800px) {
+      body { flex-direction: column; }
+      aside { position: static; width: 100%; height: auto; }
+      .main-wrap { margin-left: 0; }
+      .hero-body { grid-template-columns: 1fr; }
+      .hero-actions { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside>
+    <div class="logo">
+      <div class="logo-name">LMS Portal</div>
+      <div class="logo-tagline">Learning Management System</div>
+    </div>
+    <nav>
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+      <a href="my-courses.html" class="nav-item"><i class="ti ti-book"></i> Courses</a>
+      <a href="assignments.html" class="nav-item"><i class="ti ti-clipboard-list"></i> Assignments</a>
+      <a href="quizzes.html" class="nav-item"><i class="ti ti-pencil"></i> Quizzes</a>
+      <a href="certificates.html" class="nav-item"><i class="ti ti-certificate"></i> Certificates</a>
+      <div class="nav-section-label">Reports</div>
+      <a href="progress.html" class="nav-item"><i class="ti ti-chart-bar"></i> Progress</a>
+      <a href="schedule.html" class="nav-item"><i class="ti ti-calendar"></i> Schedule</a>
+      <div class="nav-section-label">Account</div>
+      <a href="profile.html" class="nav-item active"><i class="ti ti-user"></i> Profile</a>
+      <a href="settings.html" class="nav-item"><i class="ti ti-settings"></i> Settings</a>
+      <a href="help.html" class="nav-item"><i class="ti ti-help"></i> Help</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-row">
+        <div class="user-avatar">
+          <a href="../student/profile.html" class="student-profile-link">
+            <img src="https://i.pravatar.cc/150?img=12" alt="Mahesh">
+          </a>
+        </div>
+        <div>
+          <div class="user-name">Mahesh</div>
+          <div class="user-role">Student</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main-wrap">
+    <header>
+      <div>
+        <div class="page-title">My Profile</div>
+        <div class="page-sub">Manage your personal information and academic details</div>
+      </div>
+      <div class="header-right">
+        <div class="icon-btn">
+          <i class="ti ti-bell"></i>
+          <span class="notif-dot"></span>
+        </div>
+        <div class="icon-btn"><i class="ti ti-message"></i></div>
+          <div class="header-avatar">
+            <a href="../student/profile.html" class="student-profile-link">
+              <img src="https://i.pravatar.cc/150?img=12" alt="Mahesh">
+            </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- Profile Hero -->
+      <div class="profile-hero">
+        <div class="hero-banner">
+          <div class="hero-banner-pattern"></div>
+          <button class="edit-banner-btn" onclick="openModal('bannerModal')">
+            <i class="ti ti-photo"></i> Change Cover
+          </button>
+        </div>
+
+        <div class="hero-body">
+          <div class="avatar-wrap">
+            <div class="profile-avatar" onclick="triggerAvatarUpload()">
+              <img src="https://i.pravatar.cc/150?img=12" alt="Mahesh" id="avatarImg">
+              <div class="avatar-overlay"><i class="ti ti-camera"></i></div>
+            </div>
+            <input type="file" id="avatarUpload" accept="image/*" style="display:none" onchange="handleAvatarChange(event)">
+          </div>
+
+          <div class="hero-info">
+            <div class="name-row">
+              <span class="profile-name" id="heroName">Mahesh Kumar</span>
+              <span class="verified-badge"><i class="ti ti-shield-check" style="font-size:12px"></i> Verified</span>
+            </div>
+            <div class="profile-role">B.Tech Computer Science · Semester 6 · JNTU Hyderabad</div>
+            <div class="profile-tags">
+              <span class="ptag"><i class="ti ti-id-badge"></i> ID: 22CS0421</span>
+              <span class="ptag"><i class="ti ti-building"></i> Section A</span>
+              <span class="ptag"><i class="ti ti-calendar"></i> Batch 2022–2026</span>
+              <span class="status-online">Active</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openModal('editPersonalModal')">
+              <i class="ti ti-edit"></i> Edit Profile
+            </button>
+            <button class="btn btn-outline" onclick="downloadProfile()">
+              <i class="ti ti-download"></i> Export
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats mini -->
+      <div class="stats-mini" style="margin-bottom: 20px;">
+        <div class="stat-mini-card">
+          <div class="stat-mini-val" style="color: #2563eb;">9.1</div>
+          <div class="stat-mini-label">CGPA</div>
+        </div>
+        <div class="stat-mini-card">
+          <div class="stat-mini-val" style="color: #16a34a;">132</div>
+          <div class="stat-mini-label">Credits Earned</div>
+        </div>
+        <div class="stat-mini-card">
+          <div class="stat-mini-val" style="color: #d97706;">87%</div>
+          <div class="stat-mini-label">Attendance</div>
+        </div>
+      </div>
+
+      <!-- Profile grid -->
+      <div class="profile-grid">
+
+        <!-- Left column -->
+        <div class="left-col">
+
+          <!-- Personal Info -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="ti ti-user" style="margin-right:6px; font-size:15px; vertical-align:-2px; color:#2563eb"></i>Personal Information</span>
+              <button class="edit-btn" onclick="openModal('editPersonalModal')"><i class="ti ti-pencil"></i> Edit</button>
+            </div>
+            <div class="info-list">
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-id-badge"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Full Name</div>
+                  <div class="editable-field">
+                    <span class="field-text" id="f-name">Mahesh Kumar</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-calendar"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Date of Birth</div>
+                  <div class="editable-field">
+                    <span class="field-text" id="f-dob">12 August 2003</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-mail"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Email Address</div>
+                  <div class="editable-field">
+                    <span class="field-text" id="f-email">mahesh.k@jntuh.ac.in</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-phone"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Phone Number</div>
+                  <div class="editable-field">
+                    <span class="field-text" id="f-phone">+91 98765 43210</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-map-pin"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Address</div>
+                  <div class="editable-field">
+                    <span class="field-text" id="f-address">Hyderabad, Telangana</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-users"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Guardian Name</div>
+                  <div class="editable-field">
+                    <span class="field-text" id="f-guardian">Ramesh Kumar</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-phone-call"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Guardian Phone</div>
+                  <div class="editable-field">
+                    <span class="field-text" id="f-gphone">+91 91234 56789</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic Info -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="ti ti-school" style="margin-right:6px; font-size:15px; vertical-align:-2px; color:#7c3aed"></i>Academic Details</span>
+              <button class="edit-btn" onclick="openModal('editAcademicModal')"><i class="ti ti-pencil"></i> Edit</button>
+            </div>
+            <div class="info-list">
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-hash"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Student ID</div>
+                  <div class="field-text" id="f-sid">22CS0421</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-building-bank"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Institution</div>
+                  <div class="field-text" id="f-inst">JNTU Hyderabad</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-book-2"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Programme</div>
+                  <div class="field-text" id="f-prog">B.Tech — Computer Science & Engineering</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-layers"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Semester / Section</div>
+                  <div class="field-text" id="f-sem">Semester 6 / Section A</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-calendar-event"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Batch</div>
+                  <div class="field-text" id="f-batch">2022 – 2026</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="ti ti-award"></i></div>
+                <div class="info-content">
+                  <div class="info-label">Class Rank</div>
+                  <div class="field-text">#4 of 120</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="ti ti-code" style="margin-right:6px; font-size:15px; vertical-align:-2px; color:#16a34a"></i>Technical Skills</span>
+              <button class="edit-btn" onclick="openModal('editSkillsModal')"><i class="ti ti-pencil"></i> Edit</button>
+            </div>
+            <div id="skillsContainer">
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">Python</span><span class="skill-pct">92%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">Data Structures & Algorithms</span><span class="skill-pct">85%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">React.js</span><span class="skill-pct">75%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width:75%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">Machine Learning</span><span class="skill-pct">70%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width:70%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="skill-name">SQL / Databases</span><span class="skill-pct">80%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right column -->
+        <div class="right-col">
+
+          <!-- Academic Performance -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="ti ti-chart-line" style="margin-right:6px; font-size:15px; vertical-align:-2px; color:#2563eb"></i>Academic Performance</span>
+            </div>
+            <div class="gpa-block">
+              <div class="gpa-num">9.1</div>
+              <div class="gpa-den">/ 10.0 CGPA</div>
+            </div>
+            <div class="gpa-track"><div class="gpa-fill"></div></div>
+            <div class="gpa-meta">Current SGPA: 9.3 &nbsp;·&nbsp; Credits Earned: 132 / 160 &nbsp;·&nbsp; No Active Backlogs</div>
+          </div>
+
+          <!-- Current Semester Courses -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="ti ti-books" style="margin-right:6px; font-size:15px; vertical-align:-2px; color:#7c3aed"></i>Semester 6 — Courses</span>
+              <button class="edit-btn" onclick="openModal('editCoursesModal')"><i class="ti ti-pencil"></i> Edit</button>
+            </div>
+            <div id="coursesContainer">
+              <div class="course-row">
+                <div class="course-dot dot-blue"></div>
+                <div>
+                  <div class="course-name-cell">Machine Learning</div>
+                  <div class="course-credits">4 Credits</div>
+                </div>
+                <span class="grade-pill g-a">A+</span>
+              </div>
+              <div class="course-row">
+                <div class="course-dot dot-green"></div>
+                <div>
+                  <div class="course-name-cell">Database Management Systems</div>
+                  <div class="course-credits">4 Credits</div>
+                </div>
+                <span class="grade-pill g-a">A</span>
+              </div>
+              <div class="course-row">
+                <div class="course-dot dot-purple"></div>
+                <div>
+                  <div class="course-name-cell">Computer Networks</div>
+                  <div class="course-credits">3 Credits</div>
+                </div>
+                <span class="grade-pill g-b">B+</span>
+              </div>
+              <div class="course-row">
+                <div class="course-dot dot-amber"></div>
+                <div>
+                  <div class="course-name-cell">Software Engineering</div>
+                  <div class="course-credits">3 Credits</div>
+                </div>
+                <span class="grade-pill g-a">A</span>
+              </div>
+              <div class="course-row">
+                <div class="course-dot dot-red"></div>
+                <div>
+                  <div class="course-name-cell">Compiler Design</div>
+                  <div class="course-credits">3 Credits</div>
+                </div>
+                <span class="grade-pill g-b">B</span>
+              </div>
+              <div class="course-row">
+                <div class="course-dot dot-blue"></div>
+                <div>
+                  <div class="course-name-cell">Project — Smart Campus App</div>
+                  <div class="course-credits">2 Credits</div>
+                </div>
+                <span class="grade-pill g-ip">IP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="ti ti-trophy" style="margin-right:6px; font-size:15px; vertical-align:-2px; color:#d97706"></i>Achievements</span>
+              <button class="edit-btn" onclick="openModal('editAchievementsModal')"><i class="ti ti-pencil"></i> Edit</button>
+            </div>
+            <div id="achievementsContainer">
+              <div class="achievement-item">
+                <div class="ach-icon ach-gold"><i class="ti ti-medal"></i></div>
+                <div>
+                  <div class="ach-title">Smart India Hackathon 2024</div>
+                  <div class="ach-sub">National Finalist — Team Lead</div>
+                </div>
+              </div>
+              <div class="achievement-item">
+                <div class="ach-icon ach-blue"><i class="ti ti-file-description"></i></div>
+                <div>
+                  <div class="ach-title">Research Paper Published</div>
+                  <div class="ach-sub">IEEE Xplore — AI in Healthcare</div>
+                </div>
+              </div>
+              <div class="achievement-item">
+                <div class="ach-icon ach-green"><i class="ti ti-star"></i></div>
+                <div>
+                  <div class="ach-title">Dean's List — All Semesters</div>
+                  <div class="ach-sub">Top 5% of the department</div>
+                </div>
+              </div>
+              <div class="achievement-item">
+                <div class="ach-icon ach-purple"><i class="ti ti-briefcase"></i></div>
+                <div>
+                  <div class="ach-title">Internship — Infosys</div>
+                  <div class="ach-sub">Full-Stack Development · Summer 2024</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attendance -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="ti ti-calendar-check" style="margin-right:6px; font-size:15px; vertical-align:-2px; color:#16a34a"></i>Attendance — May 2026</span>
+            </div>
+            <div class="att-cells">
+              <div class="att-cell att-p" title="May 1 — Present"></div>
+              <div class="att-cell att-p" title="May 2 — Present"></div>
+              <div class="att-cell att-l" title="May 3 — Leave"></div>
+              <div class="att-cell att-p" title="May 4 — Present"></div>
+              <div class="att-cell att-p" title="May 5 — Present"></div>
+              <div class="att-cell att-a" title="May 6 — Absent"></div>
+              <div class="att-cell att-p" title="May 7 — Present"></div>
+              <div class="att-cell att-p" title="May 8 — Present"></div>
+              <div class="att-cell att-p" title="May 9 — Present"></div>
+              <div class="att-cell att-p" title="May 10 — Present"></div>
+              <div class="att-cell att-p" title="May 11 — Present"></div>
+              <div class="att-cell att-p" title="May 12 — Present"></div>
+              <div class="att-cell att-p" title="May 13 — Present"></div>
+              <div class="att-cell att-a" title="May 14 — Absent"></div>
+              <div class="att-cell att-p" title="May 15 — Present"></div>
+              <div class="att-cell att-p" title="May 16 — Present"></div>
+              <div class="att-cell att-p" title="May 17 — Present"></div>
+              <div class="att-cell att-l" title="May 18 — Leave"></div>
+              <div class="att-cell att-p" title="May 19 — Present"></div>
+              <div class="att-cell att-p" title="May 20 — Present"></div>
+              <div class="att-cell att-p" title="May 21 — Present"></div>
+              <div class="att-cell att-p" title="May 22 — Present"></div>
+            </div>
+            <div class="att-legend">
+              <div class="att-leg-item"><div class="att-dot" style="background:#2563eb;opacity:.8"></div>Present</div>
+              <div class="att-leg-item"><div class="att-dot" style="background:#fef2f2;border:1px solid #fca5a5"></div>Absent</div>
+              <div class="att-leg-item"><div class="att-dot" style="background:#fffbeb;border:1px solid #fcd34d"></div>Leave</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════ MODALS ═══════════════════════════════ -->
+
+  <!-- Edit Personal Info -->
+  <div class="modal-overlay" id="editPersonalModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Edit Personal Information</span>
+        <button class="modal-close" onclick="closeModal('editPersonalModal')"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" id="in-firstname" value="Mahesh">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" id="in-lastname" value="Kumar">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" class="form-input" id="in-dob" value="2003-08-12">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="in-email" value="mahesh.k@jntuh.ac.in">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" id="in-phone" value="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <input type="text" class="form-input" id="in-address" value="Hyderabad, Telangana">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Guardian Name</label>
+            <input type="text" class="form-input" id="in-guardian" value="Ramesh Kumar">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Guardian Phone</label>
+            <input type="tel" class="form-input" id="in-gphone" value="+91 91234 56789">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('editPersonalModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="savePersonal()"><i class="ti ti-check"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Academic Info -->
+  <div class="modal-overlay" id="editAcademicModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Edit Academic Details</span>
+        <button class="modal-close" onclick="closeModal('editAcademicModal')"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Student ID</label>
+          <input type="text" class="form-input" id="in-sid" value="22CS0421">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Institution</label>
+          <input type="text" class="form-input" id="in-inst" value="JNTU Hyderabad">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Programme</label>
+          <input type="text" class="form-input" id="in-prog" value="B.Tech — Computer Science & Engineering">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Current Semester</label>
+            <select class="form-select" id="in-sem">
+              <option>Semester 1</option><option>Semester 2</option>
+              <option>Semester 3</option><option>Semester 4</option>
+              <option>Semester 5</option><option selected>Semester 6</option>
+              <option>Semester 7</option><option>Semester 8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Section</label>
+            <select class="form-select" id="in-section">
+              <option selected>Section A</option>
+              <option>Section B</option>
+              <option>Section C</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Batch Start Year</label>
+            <input type="number" class="form-input" id="in-bstart" value="2022">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Batch End Year</label>
+            <input type="number" class="form-input" id="in-bend" value="2026">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('editAcademicModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveAcademic()"><i class="ti ti-check"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Skills -->
+  <div class="modal-overlay" id="editSkillsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Edit Technical Skills</span>
+        <button class="modal-close" onclick="closeModal('editSkillsModal')"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="skillsEditList">
+          <!-- injected dynamically -->
+        </div>
+        <button class="btn btn-outline" style="width:100%; margin-top: 12px; justify-content:center;" onclick="addSkillRow()">
+          <i class="ti ti-plus"></i> Add Skill
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('editSkillsModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveSkills()"><i class="ti ti-check"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Courses -->
+  <div class="modal-overlay" id="editCoursesModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Edit Current Courses</span>
+        <button class="modal-close" onclick="closeModal('editCoursesModal')"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="coursesEditList"></div>
+        <button class="btn btn-outline" style="width:100%; margin-top:12px; justify-content:center;" onclick="addCourseRow()">
+          <i class="ti ti-plus"></i> Add Course
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('editCoursesModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveCourses()"><i class="ti ti-check"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Achievements -->
+  <div class="modal-overlay" id="editAchievementsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Edit Achievements</span>
+        <button class="modal-close" onclick="closeModal('editAchievementsModal')"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="achEditList"></div>
+        <button class="btn btn-outline" style="width:100%; margin-top:12px; justify-content:center;" onclick="addAchRow()">
+          <i class="ti ti-plus"></i> Add Achievement
+        </button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('editAchievementsModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveAchievements()"><i class="ti ti-check"></i> Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"><i class="ti ti-circle-check"></i> <span id="toastMsg">Changes saved!</span></div>
+
+  <!-- ═══════════════════════════════ JS ═══════════════════════════════ -->
+  <script>
+    // ── Data store ──
+    let skills = [
+      { name: 'Python', pct: 92 },
+      { name: 'Data Structures & Algorithms', pct: 85 },
+      { name: 'React.js', pct: 75 },
+      { name: 'Machine Learning', pct: 70 },
+      { name: 'SQL / Databases', pct: 80 },
+    ];
+
+    let courses = [
+      { name: 'Machine Learning',          credits: 4, grade: 'A+',  dotClass: 'dot-blue',   gradeClass: 'g-a' },
+      { name: 'Database Management Systems',credits: 4, grade: 'A',   dotClass: 'dot-green',  gradeClass: 'g-a' },
+      { name: 'Computer Networks',          credits: 3, grade: 'B+',  dotClass: 'dot-purple', gradeClass: 'g-b' },
+      { name: 'Software Engineering',       credits: 3, grade: 'A',   dotClass: 'dot-amber',  gradeClass: 'g-a' },
+      { name: 'Compiler Design',            credits: 3, grade: 'B',   dotClass: 'dot-red',    gradeClass: 'g-b' },
+      { name: 'Project — Smart Campus App', credits: 2, grade: 'IP',  dotClass: 'dot-blue',   gradeClass: 'g-ip' },
+    ];
+
+    let achievements = [
+      { title: 'Smart India Hackathon 2024', sub: 'National Finalist — Team Lead',      iconClass: 'ach-gold',   icon: 'ti-medal' },
+      { title: 'Research Paper Published',   sub: 'IEEE Xplore — AI in Healthcare',     iconClass: 'ach-blue',   icon: 'ti-file-description' },
+      { title: "Dean's List — All Semesters",sub: 'Top 5% of the department',           iconClass: 'ach-green',  icon: 'ti-star' },
+      { title: 'Internship — Infosys',       sub: 'Full-Stack Development · Summer 2024', iconClass: 'ach-purple', icon: 'ti-briefcase' },
+    ];
+
+    // ── Modal helpers ──
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      if (id === 'editSkillsModal')      renderSkillsEdit();
+      if (id === 'editCoursesModal')     renderCoursesEdit();
+      if (id === 'editAchievementsModal') renderAchEdit();
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    document.querySelectorAll('.modal-overlay').forEach(el => {
+      el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+    });
+
+    // ── Toast ──
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ── Avatar ──
+    function triggerAvatarUpload() { document.getElementById('avatarUpload').click(); }
+    function handleAvatarChange(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { document.getElementById('avatarImg').src = ev.target.result; };
+      reader.readAsDataURL(file);
+      showToast('Profile photo updated!');
+    }
+
+    // ── Personal save ──
+    function savePersonal() {
+      const fn = document.getElementById('in-firstname').value.trim();
+      const ln = document.getElementById('in-lastname').value.trim();
+      const fullName = fn + ' ' + ln;
+      document.getElementById('f-name').textContent     = fullName;
+      document.getElementById('heroName').textContent   = fullName;
+      document.querySelector('.user-name').textContent  = fn;
+
+      const dobRaw = document.getElementById('in-dob').value;
+      if (dobRaw) {
+        const d = new Date(dobRaw);
+        document.getElementById('f-dob').textContent = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+      }
+      document.getElementById('f-email').textContent    = document.getElementById('in-email').value;
+      document.getElementById('f-phone').textContent    = document.getElementById('in-phone').value;
+      document.getElementById('f-address').textContent  = document.getElementById('in-address').value;
+      document.getElementById('f-guardian').textContent = document.getElementById('in-guardian').value;
+      document.getElementById('f-gphone').textContent   = document.getElementById('in-gphone').value;
+
+      closeModal('editPersonalModal');
+      showToast('Personal info saved!');
+    }
+
+    // ── Academic save ──
+    function saveAcademic() {
+      document.getElementById('f-sid').textContent   = document.getElementById('in-sid').value;
+      document.getElementById('f-inst').textContent  = document.getElementById('in-inst').value;
+      document.getElementById('f-prog').textContent  = document.getElementById('in-prog').value;
+
+      const sem = document.getElementById('in-sem').value;
+      const sec = document.getElementById('in-section').value;
+      document.getElementById('f-sem').textContent   = sem + ' / ' + sec;
+
+      const bs = document.getElementById('in-bstart').value;
+      const be = document.getElementById('in-bend').value;
+      document.getElementById('f-batch').textContent = bs + ' – ' + be;
+
+      closeModal('editAcademicModal');
+      showToast('Academic details saved!');
+    }
+
+    // ── Skills ──
+    function renderSkillsEdit() {
+      const container = document.getElementById('skillsEditList');
+      container.innerHTML = skills.map((s, i) => `
+        <div style="display:grid; grid-template-columns:1fr 80px 30px; gap:8px; align-items:center; margin-bottom:10px;">
+          <input type="text" class="form-input" value="${s.name}" id="sk-name-${i}" placeholder="Skill name">
+          <div style="position:relative;">
+            <input type="number" class="form-input" value="${s.pct}" id="sk-pct-${i}" min="0" max="100" style="padding-right:24px;">
+            <span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;">%</span>
+          </div>
+          <button onclick="removeSkill(${i})" style="background:none;border:none;cursor:pointer;color:#ef4444;font-size:18px;padding:0;line-height:1;"><i class="ti ti-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function removeSkill(i) { skills.splice(i, 1); renderSkillsEdit(); }
+
+    function addSkillRow() { skills.push({ name: '', pct: 50 }); renderSkillsEdit(); }
+
+    function saveSkills() {
+      skills = skills.map((_, i) => ({
+        name: document.getElementById('sk-name-' + i).value.trim(),
+        pct:  parseInt(document.getElementById('sk-pct-' + i).value) || 0,
+      })).filter(s => s.name);
+
+      document.getElementById('skillsContainer').innerHTML = skills.map(s => `
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">${s.name}</span><span class="skill-pct">${s.pct}%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:${s.pct}%"></div></div>
+        </div>
+      `).join('');
+
+      closeModal('editSkillsModal');
+      showToast('Skills updated!');
+    }
+
+    // ── Courses ──
+    const gradeOptions = ['A+','A','A-','B+','B','B-','C+','C','D','F','IP'];
+
+    function renderCoursesEdit() {
+      const c = document.getElementById('coursesEditList');
+      c.innerHTML = courses.map((cr, i) => `
+        <div style="display:grid; grid-template-columns:1fr 70px 60px 30px; gap:8px; align-items:center; margin-bottom:10px;">
+          <input type="text" class="form-input" value="${cr.name}" id="cr-name-${i}" placeholder="Course name">
+          <input type="number" class="form-input" value="${cr.credits}" id="cr-credits-${i}" min="1" max="6" placeholder="Credits">
+          <select class="form-select" id="cr-grade-${i}">
+            ${gradeOptions.map(g => `<option ${g===cr.grade?'selected':''}>${g}</option>`).join('')}
+          </select>
+          <button onclick="removeCourse(${i})" style="background:none;border:none;cursor:pointer;color:#ef4444;font-size:18px;padding:0;"><i class="ti ti-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function removeCourse(i) { courses.splice(i, 1); renderCoursesEdit(); }
+    function addCourseRow() { courses.push({ name: '', credits: 3, grade: 'IP', dotClass: 'dot-blue', gradeClass: 'g-ip' }); renderCoursesEdit(); }
+
+    function gradeClass(g) {
+      if (['A+','A','A-'].includes(g)) return 'g-a';
+      if (['B+','B','B-','C+','C'].includes(g)) return 'g-b';
+      return 'g-ip';
+    }
+
+    function saveCourses() {
+      const dotClasses = ['dot-blue','dot-green','dot-purple','dot-amber','dot-red'];
+      courses = courses.map((_, i) => ({
+        name:    document.getElementById('cr-name-' + i).value.trim(),
+        credits: parseInt(document.getElementById('cr-credits-' + i).value) || 3,
+        grade:   document.getElementById('cr-grade-' + i).value,
+        dotClass: dotClasses[i % dotClasses.length],
+        gradeClass: gradeClass(document.getElementById('cr-grade-' + i).value),
+      })).filter(c => c.name);
+
+      document.getElementById('coursesContainer').innerHTML = courses.map(cr => `
+        <div class="course-row">
+          <div class="course-dot ${cr.dotClass}"></div>
+          <div>
+            <div class="course-name-cell">${cr.name}</div>
+            <div class="course-credits">${cr.credits} Credits</div>
+          </div>
+          <span class="grade-pill ${cr.gradeClass}">${cr.grade}</span>
+        </div>
+      `).join('');
+
+      closeModal('editCoursesModal');
+      showToast('Courses updated!');
+    }
+
+    // ── Achievements ──
+    function renderAchEdit() {
+      const c = document.getElementById('achEditList');
+      c.innerHTML = achievements.map((a, i) => `
+        <div style="display:grid; grid-template-columns:1fr 30px; gap:8px; margin-bottom:10px;">
+          <div>
+            <input type="text" class="form-input" value="${a.title}" id="ach-title-${i}" placeholder="Achievement title" style="margin-bottom:6px;">
+            <input type="text" class="form-input" value="${a.sub}" id="ach-sub-${i}" placeholder="Description / subtitle">
+          </div>
+          <button onclick="removeAch(${i})" style="background:none;border:none;cursor:pointer;color:#ef4444;font-size:18px;padding:0;align-self:start;margin-top:8px;"><i class="ti ti-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function removeAch(i) { achievements.splice(i, 1); renderAchEdit(); }
+    function addAchRow() { achievements.push({ title: '', sub: '', iconClass: 'ach-blue', icon: 'ti-star' }); renderAchEdit(); }
+
+    function saveAchievements() {
+      const iconSets = [
+        { iconClass: 'ach-gold', icon: 'ti-medal' },
+        { iconClass: 'ach-blue', icon: 'ti-file-description' },
+        { iconClass: 'ach-green', icon: 'ti-star' },
+        { iconClass: 'ach-purple', icon: 'ti-briefcase' },
+      ];
+
+      achievements = achievements.map((_, i) => ({
+        title: document.getElementById('ach-title-' + i).value.trim(),
+        sub:   document.getElementById('ach-sub-' + i).value.trim(),
+        ...iconSets[i % iconSets.length],
+      })).filter(a => a.title);
+
+      document.getElementById('achievementsContainer').innerHTML = achievements.map(a => `
+        <div class="achievement-item">
+          <div class="ach-icon ${a.iconClass}"><i class="ti ${a.icon}"></i></div>
+          <div>
+            <div class="ach-title">${a.title}</div>
+            <div class="ach-sub">${a.sub}</div>
+          </div>
+        </div>
+      `).join('');
+
+      closeModal('editAchievementsModal');
+      showToast('Achievements updated!');
+    }
+
+    // ── Export ──
+    function downloadProfile() {
+      showToast('Profile exported as PDF!');
+    }
+  </script>
+
+</body>
+</html>

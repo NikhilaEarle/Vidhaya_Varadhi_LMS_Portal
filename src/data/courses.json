@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "title": "Full Stack Development",
+    "category": "Development",
+    "instructor": "Mahesh Kumar",
+    "duration": "6 Months",
+    "students": 250,
+    "price": 4999,
+    "thumbnail": "/assets/images/fullstack.jpg",
+    "progress": 65
+  },
+  {
+    "id": 2,
+    "title": "Data Analytics",
+    "category": "Analytics",
+    "instructor": "Ravi Kumar",
+    "duration": "4 Months",
+    "students": 180,
+    "price": 3999,
+    "thumbnail": "/assets/images/data.jpg",
+    "progress": 40
+  },
+  {
+    "id": 3,
+    "title": "AI & Machine Learning",
+    "category": "AI",
+    "instructor": "Anjali Sharma",
+    "duration": "8 Months",
+    "students": 120,
+    "price": 6999,
+    "thumbnail": "/assets/images/ai.jpg",
+    "progress": 20
+  }
+]

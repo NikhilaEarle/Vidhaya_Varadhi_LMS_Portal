@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "HTML Fundamentals",
+    "questions": 20,
+    "duration": 30,
+    "passingScore": 70
+  },
+  {
+    "id": 2,
+    "title": "JavaScript Basics",
+    "questions": 25,
+    "duration": 45,
+    "passingScore": 70
+  }
+]

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LMS Signup</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Inter',sans-serif;
+}
+
+input:focus{
+    outline:none;
+}
+
+.error{
+    color:#dc2626;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.password-toggle{
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-100 min-h-screen flex items-center justify-center p-6">
+
+<div class="w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+<div class="grid lg:grid-cols-2">
+
+    <!-- Left Side -->
+    <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-10 flex flex-col justify-center">
+
+        <h1 class="text-4xl font-bold mb-4">
+            LMS Portal
+        </h1>
+
+        <p class="text-blue-100 text-lg leading-relaxed">
+            Start your learning journey today.
+            Access courses, assignments,
+            quizzes, certifications and much more.
+        </p>
+
+        <div class="mt-10 space-y-4">
+
+            <div class="flex items-center gap-3">
+                <span>✓</span>
+                <span>Interactive Learning</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span>✓</span>
+                <span>Industry Certifications</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span>✓</span>
+                <span>Progress Tracking</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span>✓</span>
+                <span>Career Growth</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+    <div class="p-10">
+
+        <h2 class="text-3xl font-bold text-gray-800">
+            Create Account
+        </h2>
+
+        <p class="text-gray-500 mt-2 mb-8">
+            Join our LMS platform and start learning.
+        </p>
+
+        <form id="signupForm" class="space-y-5">
+
+            <div class="grid md:grid-cols-2 gap-4">
+
+                <div>
+                    <input
+                        type="text"
+                        id="firstName"
+                        placeholder="First Name"
+                        class="w-full border border-gray-300 rounded-xl p-3">
+                    <div id="firstNameError" class="error"></div>
+                </div>
+
+                <div>
+                    <input
+                        type="text"
+                        id="lastName"
+                        placeholder="Last Name"
+                        class="w-full border border-gray-300 rounded-xl p-3">
+                    <div id="lastNameError" class="error"></div>
+                </div>
+
+            </div>
+
+            <div>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    class="w-full border border-gray-300 rounded-xl p-3">
+                <div id="emailError" class="error"></div>
+            </div>
+
+            <div>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Phone Number"
+                    class="w-full border border-gray-300 rounded-xl p-3">
+                <div id="phoneError" class="error"></div>
+            </div>
+
+      
+
+            <!-- Password -->
+
+            <div class="relative">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    class="w-full border border-gray-300 rounded-xl p-3 pr-12">
+
+                <button
+                    type="button"
+                    onclick="togglePassword('password')"
+                    class="absolute right-4 top-4 text-gray-500">
+
+                    👁
+
+                </button>
+
+                <div id="passwordError" class="error"></div>
+
+                <!-- Strength Bar -->
+
+                <div class="mt-3">
+
+                    <div class="h-2 bg-gray-200 rounded-full">
+
+                        <div
+                            id="strengthBar"
+                            class="h-2 rounded-full transition-all duration-300"
+                            style="width:0%">
+                        </div>
+
+                    </div>
+
+                    <p
+                        id="strengthText"
+                        class="text-sm text-gray-500 mt-1">
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Confirm Password -->
+
+            <div class="relative">
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm Password"
+                    class="w-full border border-gray-300 rounded-xl p-3 pr-12">
+
+                <button
+                    type="button"
+                    onclick="togglePassword('confirmPassword')"
+                    class="absolute right-4 top-4 text-gray-500">
+
+                    👁
+
+                </button>
+
+                <div id="confirmPasswordError" class="error"></div>
+
+            </div>
+
+            <label class="flex items-start gap-3">
+
+                <input
+                    type="checkbox"
+                    id="terms"
+                    class="mt-1">
+
+                <span class="text-sm text-gray-600">
+                    I agree to the
+                    <a href="#" class="text-blue-600 font-medium">
+                        Terms & Conditions
+                    </a>
+                    and
+                    <a href="#" class="text-blue-600 font-medium">
+                        Privacy Policy
+                    </a>
+                </span>
+
+            </label>
+
+            <button
+                id="signupBtn"
+                type="submit"
+                disabled
+                class="w-full bg-gray-400 text-white py-3 rounded-xl font-semibold transition">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+        <div class="my-6 flex items-center">
+            <div class="flex-1 border-t"></div>
+            <span class="px-4 text-gray-400 text-sm">OR</span>
+            <div class="flex-1 border-t"></div>
+        </div>
+
+        <button
+            class="w-full border border-gray-300 py-3 rounded-xl font-medium hover:bg-gray-50">
+
+            Continue with Google
+
+        </button>
+
+        <p class="text-center mt-6 text-gray-600">
+
+            Already have an account?
+
+            <a
+                href="login.html"
+                class="text-blue-600 font-semibold">
+
+                Login
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+const firstName=document.getElementById("firstName");
+const lastName=document.getElementById("lastName");
+const email=document.getElementById("email");
+const phone=document.getElementById("phone");
+const password=document.getElementById("password");
+const confirmPassword=document.getElementById("confirmPassword");
+const terms=document.getElementById("terms");
+const signupBtn=document.getElementById("signupBtn");
+
+function validate(){
+
+let valid=true;
+
+if(firstName.value.trim().length<3){
+document.getElementById("firstNameError").innerText="Minimum 3 characters";
+valid=false;
+}else{
+document.getElementById("firstNameError").innerText="";
+}
+
+if(lastName.value.trim().length<3){
+document.getElementById("lastNameError").innerText="Minimum 3 characters";
+valid=false;
+}else{
+document.getElementById("lastNameError").innerText="";
+}
+
+const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(!emailRegex.test(email.value)){
+document.getElementById("emailError").innerText="Enter valid email";
+valid=false;
+}else{
+document.getElementById("emailError").innerText="";
+}
+
+if(!/^[0-9]{10}$/.test(phone.value)){
+document.getElementById("phoneError").innerText="Enter 10 digit mobile";
+valid=false;
+}else{
+document.getElementById("phoneError").innerText="";
+}
+
+const passRegex=
+/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+if(!passRegex.test(password.value)){
+document.getElementById("passwordError").innerText=
+"8+ chars, uppercase, lowercase, number, special character";
+valid=false;
+}else{
+document.getElementById("passwordError").innerText="";
+}
+
+if(password.value!==confirmPassword.value){
+document.getElementById("confirmPasswordError").innerText=
+"Passwords do not match";
+valid=false;
+}else{
+document.getElementById("confirmPasswordError").innerText="";
+}
+
+if(!terms.checked){
+valid=false;
+}
+
+signupBtn.disabled=!valid;
+
+if(valid){
+signupBtn.classList.remove("bg-gray-400");
+signupBtn.classList.add(
+"bg-blue-600",
+"hover:bg-blue-700"
+);
+}else{
+signupBtn.classList.remove(
+"bg-blue-600",
+"hover:bg-blue-700"
+);
+signupBtn.classList.add("bg-gray-400");
+}
+
+}
+
+function togglePassword(id){
+const field=document.getElementById(id);
+
+field.type=
+field.type==="password"
+? "text"
+: "password";
+}
+
+password.addEventListener("input",()=>{
+
+let score=0;
+
+if(password.value.length>=8) score++;
+if(/[A-Z]/.test(password.value)) score++;
+if(/[a-z]/.test(password.value)) score++;
+if(/[0-9]/.test(password.value)) score++;
+if(/[@$!%*?&]/.test(password.value)) score++;
+
+const bar=document.getElementById("strengthBar");
+const text=document.getElementById("strengthText");
+
+if(score<=2){
+bar.style.width="30%";
+bar.className="h-2 bg-red-500 rounded-full";
+text.innerText="Weak Password";
+}
+else if(score<=4){
+bar.style.width="70%";
+bar.className="h-2 bg-yellow-500 rounded-full";
+text.innerText="Medium Password";
+}
+else{
+bar.style.width="100%";
+bar.className="h-2 bg-green-500 rounded-full";
+text.innerText="Strong Password";
+}
+
+validate();
+
+});
+
+document.querySelectorAll("input")
+.forEach(input=>{
+input.addEventListener("input",validate);
+input.addEventListener("change",validate);
+});
+
+document.getElementById("signupForm")
+.addEventListener("submit",(e)=>{
+e.preventDefault();
+
+alert("Account Created Successfully!");
+});
+
+</script>
+
+</body>
+</html>

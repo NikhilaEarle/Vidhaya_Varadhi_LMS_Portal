@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificates – LMS Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sidebar-bg: #0f172a;
+      --sidebar-width: 230px;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --text-muted: #94a3b8;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+      font-size: 14px;
+    }
+
+    /* ── Sidebar ── */
+    aside {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--sidebar-bg);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+
+    .logo {
+      padding: 22px 20px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .logo-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: #60a5fa;
+      letter-spacing: 0.01em;
+    }
+    .logo-tagline {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    nav { padding: 16px 12px; flex: 1; overflow-y: auto; }
+
+    .nav-section-label {
+      font-size: 10px;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0 8px;
+      margin: 14px 0 6px;
+    }
+    .nav-section-label:first-child { margin-top: 0; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: #94a3b8;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 1px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-item i { font-size: 17px; flex-shrink: 0; }
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: #e2e8f0; }
+    .nav-item.active { background: var(--accent); color: #fff; }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .user-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .user-name { font-size: 13px; color: #e2e8f0; font-weight: 500; }
+    .user-role { font-size: 11px; color: #64748b; }
+
+    /* ── Main Layout ── */
+    .main-wrap {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ── Topbar ── */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .page-title { font-size: 16px; font-weight: 600; }
+    .page-sub { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+
+    .header-right { display: flex; align-items: center; gap: 12px; }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .search-bar i { font-size: 15px; }
+
+    .icon-btn {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 17px;
+      position: relative;
+      transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--border); }
+
+    .notif-dot {
+      width: 8px; height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      position: absolute;
+      top: 6px; right: 6px;
+      border: 2px solid var(--bg-card);
+    }
+
+    .header-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── Content ── */
+    main { padding: 24px 28px; flex: 1; }
+
+    /* ── Summary Banner ── */
+    .cert-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cert-banner::before {
+      content: '';
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .cert-banner::after {
+      content: '';
+      position: absolute;
+      right: 60px; bottom: -60px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .banner-text { position: relative; z-index: 1; }
+    .banner-title { font-size: 20px; font-weight: 600; color: #fff; }
+    .banner-sub { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+    .banner-stats {
+      display: flex;
+      gap: 36px;
+      position: relative;
+      z-index: 1;
+    }
+    .banner-stat { text-align: center; }
+    .banner-stat-value { font-size: 28px; font-weight: 600; color: #fff; line-height: 1; }
+    .banner-stat-label { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+    /* ── Filters ── */
+    .filters-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .filter-tab {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .filter-tab.active,
+    .filter-tab:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .sort-select {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+    }
+    .sort-select i { font-size: 14px; }
+
+    /* ── Certificates Grid ── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .cert-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+      transform: translateY(-2px);
+    }
+
+    /* Certificate Preview */
+    .cert-preview {
+      height: 160px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .cert-preview-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .cert-preview-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 16px 24px;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      width: calc(100% - 32px);
+      height: calc(100% - 20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .cert-preview-seal {
+      font-size: 28px;
+      margin-bottom: 2px;
+    }
+    .cert-preview-label {
+      font-size: 8px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .cert-preview-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .cert-preview-name {
+      font-size: 10px;
+      opacity: 0.75;
+    }
+    /* Color themes */
+    .cert-blue .cert-preview-bg { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+    .cert-blue .cert-preview-inner,
+    .cert-blue .cert-preview-label,
+    .cert-blue .cert-preview-title,
+    .cert-blue .cert-preview-name { color: #fff; }
+
+    .cert-purple .cert-preview-bg { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
+    .cert-purple .cert-preview-inner,
+    .cert-purple .cert-preview-label,
+    .cert-purple .cert-preview-title,
+    .cert-purple .cert-preview-name { color: #fff; }
+
+    .cert-green .cert-preview-bg { background: linear-gradient(135deg, #064e3b, #059669); }
+    .cert-green .cert-preview-inner,
+    .cert-green .cert-preview-label,
+    .cert-green .cert-preview-title,
+    .cert-green .cert-preview-name { color: #fff; }
+
+    .cert-amber .cert-preview-bg { background: linear-gradient(135deg, #78350f, #d97706); }
+    .cert-amber .cert-preview-inner,
+    .cert-amber .cert-preview-label,
+    .cert-amber .cert-preview-title,
+    .cert-amber .cert-preview-name { color: #fff; }
+
+    /* Card body */
+    .cert-body {
+      padding: 14px 16px;
+    }
+    .cert-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .cert-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .cert-status {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .status-issued  { background: #f0fdf4; color: #15803d; }
+    .status-pending { background: #fffbeb; color: #92400e; }
+
+    .cert-meta-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cert-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .cert-meta-item i { font-size: 13px; }
+
+    .cert-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-outline {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .btn-outline:hover {
+      background: var(--border);
+      color: var(--text-primary);
+    }
+    .btn-primary {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-outline i, .btn-primary i { font-size: 14px; }
+
+    /* ── Pending Section ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .section-title { font-size: 15px; font-weight: 600; }
+
+    .pending-list {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .pending-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .pending-item:last-child { border-bottom: none; }
+    .pending-item:hover { background: #f8fafc; }
+
+    .pending-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .icon-rose   { background: #fff1f2; color: #e11d48; }
+    .icon-cyan   { background: #ecfeff; color: #0891b2; }
+
+    .pending-info { flex: 1; min-width: 0; }
+    .pending-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .pending-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .pending-progress { min-width: 130px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .progress-pct { font-weight: 600; color: var(--text-primary); }
+    .progress-bar {
+      height: 5px;
+      background: var(--bg-page);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+    .fill-blue   { background: #2563eb; }
+    .fill-rose   { background: #e11d48; }
+    .fill-cyan   { background: #0891b2; }
+    .fill-amber  { background: #d97706; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .certs-grid { grid-template-columns: 1fr; }
+      .banner-stats { gap: 22px; }
+    }
+    @media (max-width: 800px) {
+      body { flex-direction: column; }
+      aside { position: static; width: 100%; height: auto; }
+      .main-wrap { margin-left: 0; }
+      .cert-banner { flex-direction: column; gap: 18px; }
+      .certs-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside>
+    <div class="logo">
+      <div class="logo-name">LMS Portal</div>
+      <div class="logo-tagline">Learning Management System</div>
+    </div>
+
+    <nav>
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+      <a href="my-courses.html" class="nav-item"><i class="ti ti-book"></i> Courses</a>
+      <a href="assignments.html" class="nav-item"><i class="ti ti-clipboard-list"></i> Assignments</a>
+      <a href="quizzes.html" class="nav-item"><i class="ti ti-pencil"></i> Quizzes</a>
+      <a href="certificates.html" class="nav-item active"><i class="ti ti-certificate"></i> Certificates</a>
+      <div class="nav-section-label">Reports</div>
+      <a href="progress.html" class="nav-item"><i class="ti ti-chart-bar"></i> Progress</a>
+      <a href="schedule.html" class="nav-item"><i class="ti ti-calendar"></i> Schedule</a>
+      <div class="nav-section-label">Account</div>
+      <a href="profile.html" class="nav-item"><i class="ti ti-user"></i> Profile</a>
+      <a href="settings.html" class="nav-item"><i class="ti ti-settings"></i> Settings</a>
+      <a href="help.html" class="nav-item"><i class="ti ti-help"></i> Help</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-row">
+        <div class="user-avatar">
+          <a href="../student/profile.html" class="student-profile-link">
+            <img src="https://i.pravatar.cc/150?img=12" alt="Mahesh">
+          </a>
+        </div>
+        <div>
+          <div class="user-name">Mahesh</div>
+          <div class="user-role">Student</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <div class="main-wrap">
+
+    <!-- Topbar -->
+    <header>
+      <div>
+        <div class="page-title">Certificates</div>
+        <div class="page-sub">Your achievements and credentials</div>
+      </div>
+      <div class="header-right">
+        <div class="search-bar">
+          <i class="ti ti-search"></i>
+          Search certificates…
+        </div>
+        <div class="icon-btn">
+          <i class="ti ti-bell"></i>
+          <span class="notif-dot"></span>
+        </div>
+        <div class="icon-btn">
+          <i class="ti ti-message"></i>
+        </div>
+          <div class="header-avatar">
+            <a href="../student/profile.html" class="student-profile-link">
+              <img src="https://i.pravatar.cc/150?img=12" alt="Mahesh">
+            </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main>
+
+      <!-- Banner -->
+      <div class="cert-banner">
+        <div class="banner-text">
+          <div class="banner-title">Your Certificate Collection</div>
+          <div class="banner-sub">Showcase your skills and share your achievements with the world.</div>
+        </div>
+        <div class="banner-stats">
+          <div class="banner-stat">
+            <div class="banner-stat-value">4</div>
+            <div class="banner-stat-label">Earned</div>
+          </div>
+          <div class="banner-stat">
+            <div class="banner-stat-value">2</div>
+            <div class="banner-stat-label">In Progress</div>
+          </div>
+          <div class="banner-stat">
+            <div class="banner-stat-value">6</div>
+            <div class="banner-stat-label">Total</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-row">
+        <div class="filter-tabs">
+          <button class="filter-tab active">All</button>
+          <button class="filter-tab">Issued</button>
+          <button class="filter-tab">In Progress</button>
+        </div>
+        <select class="sort-select">
+          <option>Sort: Newest First</option>
+          <option>Sort: Oldest First</option>
+          <option>Sort: A–Z</option>
+        </select>
+      </div>
+
+      <!-- Issued Certificates -->
+      <div class="section-header">
+        <span class="section-title">Issued Certificates</span>
+      </div>
+
+      <div class="certs-grid">
+
+        <!-- Certificate 1 -->
+        <div class="cert-card cert-blue">
+          <div class="cert-preview">
+            <div class="cert-preview-bg"></div>
+            <div class="cert-preview-inner">
+              <div class="cert-preview-seal">🏅</div>
+              <div class="cert-preview-label">Certificate of Completion</div>
+              <div class="cert-preview-title">Data Science with Python</div>
+              <div class="cert-preview-name">Mahesh · LMS Portal</div>
+            </div>
+          </div>
+          <div class="cert-body">
+            <div class="cert-top-row">
+              <div class="cert-name">Data Science with Python</div>
+              <span class="cert-status status-issued">Issued</span>
+            </div>
+            <div class="cert-meta-row">
+              <div class="cert-meta-item">
+                <i class="ti ti-calendar"></i> Issued 15 Apr 2025
+              </div>
+              <div class="cert-meta-item">
+                <i class="ti ti-id-badge"></i> ID: LMS-DS-2025-001
+              </div>
+            </div>
+            <div class="cert-actions">
+              <button class="btn-outline"><i class="ti ti-eye"></i> View</button>
+              <button class="btn-outline"><i class="ti ti-share-3"></i> Share</button>
+              <button class="btn-primary"><i class="ti ti-download"></i> Download</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificate 2 -->
+        <div class="cert-card cert-purple">
+          <div class="cert-preview">
+            <div class="cert-preview-bg"></div>
+            <div class="cert-preview-inner">
+              <div class="cert-preview-seal">🎨</div>
+              <div class="cert-preview-label">Certificate of Completion</div>
+              <div class="cert-preview-title">UI/UX Design Fundamentals</div>
+              <div class="cert-preview-name">Mahesh · LMS Portal</div>
+            </div>
+          </div>
+          <div class="cert-body">
+            <div class="cert-top-row">
+              <div class="cert-name">UI/UX Design Fundamentals</div>
+              <span class="cert-status status-issued">Issued</span>
+            </div>
+            <div class="cert-meta-row">
+              <div class="cert-meta-item">
+                <i class="ti ti-calendar"></i> Issued 02 Mar 2025
+              </div>
+              <div class="cert-meta-item">
+                <i class="ti ti-id-badge"></i> ID: LMS-UX-2025-002
+              </div>
+            </div>
+            <div class="cert-actions">
+              <button class="btn-outline"><i class="ti ti-eye"></i> View</button>
+              <button class="btn-outline"><i class="ti ti-share-3"></i> Share</button>
+              <button class="btn-primary"><i class="ti ti-download"></i> Download</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificate 3 -->
+        <div class="cert-card cert-green">
+          <div class="cert-preview">
+            <div class="cert-preview-bg"></div>
+            <div class="cert-preview-inner">
+              <div class="cert-preview-seal">🛡️</div>
+              <div class="cert-preview-label">Certificate of Completion</div>
+              <div class="cert-preview-title">Cybersecurity Basics</div>
+              <div class="cert-preview-name">Mahesh · LMS Portal</div>
+            </div>
+          </div>
+          <div class="cert-body">
+            <div class="cert-top-row">
+              <div class="cert-name">Cybersecurity Basics</div>
+              <span class="cert-status status-issued">Issued</span>
+            </div>
+            <div class="cert-meta-row">
+              <div class="cert-meta-item">
+                <i class="ti ti-calendar"></i> Issued 18 Jan 2025
+              </div>
+              <div class="cert-meta-item">
+                <i class="ti ti-id-badge"></i> ID: LMS-CS-2025-003
+              </div>
+            </div>
+            <div class="cert-actions">
+              <button class="btn-outline"><i class="ti ti-eye"></i> View</button>
+              <button class="btn-outline"><i class="ti ti-share-3"></i> Share</button>
+              <button class="btn-primary"><i class="ti ti-download"></i> Download</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificate 4 -->
+        <div class="cert-card cert-amber">
+          <div class="cert-preview">
+            <div class="cert-preview-bg"></div>
+            <div class="cert-preview-inner">
+              <div class="cert-preview-seal">🌐</div>
+              <div class="cert-preview-label">Certificate of Completion</div>
+              <div class="cert-preview-title">HTML & CSS Essentials</div>
+              <div class="cert-preview-name">Mahesh · LMS Portal</div>
+            </div>
+          </div>
+          <div class="cert-body">
+            <div class="cert-top-row">
+              <div class="cert-name">HTML &amp; CSS Essentials</div>
+              <span class="cert-status status-issued">Issued</span>
+            </div>
+            <div class="cert-meta-row">
+              <div class="cert-meta-item">
+                <i class="ti ti-calendar"></i> Issued 09 Nov 2024
+              </div>
+              <div class="cert-meta-item">
+                <i class="ti ti-id-badge"></i> ID: LMS-WD-2024-004
+              </div>
+            </div>
+            <div class="cert-actions">
+              <button class="btn-outline"><i class="ti ti-eye"></i> View</button>
+              <button class="btn-outline"><i class="ti ti-share-3"></i> Share</button>
+              <button class="btn-primary"><i class="ti ti-download"></i> Download</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- In Progress -->
+      <div class="section-header">
+        <span class="section-title">In Progress</span>
+      </div>
+
+      <div class="pending-list">
+        <div class="pending-item">
+          <div class="pending-icon icon-blue">
+            <i class="ti ti-code"></i>
+          </div>
+          <div class="pending-info">
+            <div class="pending-name">Full Stack Development</div>
+            <div class="pending-sub">Complete all modules &amp; assignments to unlock certificate</div>
+          </div>
+          <div class="pending-progress">
+            <div class="progress-label">
+              <span>Progress</span>
+              <span class="progress-pct">65%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill fill-blue" style="width:65%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pending-item">
+          <div class="pending-icon icon-rose">
+            <i class="ti ti-brand-python"></i>
+          </div>
+          <div class="pending-info">
+            <div class="pending-name">Machine Learning with Python</div>
+            <div class="pending-sub">Complete all modules &amp; assignments to unlock certificate</div>
+          </div>
+          <div class="pending-progress">
+            <div class="progress-label">
+              <span>Progress</span>
+              <span class="progress-pct">30%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill fill-rose" style="width:30%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // Filter tabs
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

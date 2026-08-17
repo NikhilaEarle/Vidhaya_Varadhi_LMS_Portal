@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Build Landing Page",
+    "course": "Full Stack Development",
+    "dueDate": "2026-05-25",
+    "status": "Submitted"
+  },
+  {
+    "id": 2,
+    "title": "React Dashboard",
+    "course": "Full Stack Development",
+    "dueDate": "2026-05-30",
+    "status": "Pending"
+  }
+]

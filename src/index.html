@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAARADHI LMS | Digital Learning Platform</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* ── Navbar ── */
+        .navbar {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        /* ── Hero gradient ── */
+        .hero-bg {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #f1f5f9 100%);
+        }
+
+        /* ── Card hover lift ── */
+        .card-hover {
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .card-hover:hover {
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+            transform: translateY(-4px);
+        }
+
+        /* ── FAQ details ── */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary .faq-icon { transform: rotate(45deg); }
+        .faq-icon { transition: transform 0.25s ease; display: inline-block; }
+
+        /* ── Mobile menu slide ── */
+        #mobileMenu { transition: opacity 0.2s ease; }
+
+        /* ── Scroll-reveal fade ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Tag badge ── */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        /* ── Step number ── */
+        .step-num {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: #1d4ed8;
+            color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* ── Star rating ── */
+        .stars { color: #f59e0b; letter-spacing: 2px; }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════
+         NAVBAR
+    ═══════════════════════════════════════ -->
+    <header class="navbar shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-2xl">
+                        🎓
+                    </div>
+                    <span class="text-1xl font-extrabold text-blue-800 tracking-tight">VIDHYA VARADHI</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8 font-medium text-slate-700">
+                    <a href="index.html"      class="text-blue-700 font-semibold">Home</a>
+                    <a href="./pages/courses.html"   class="hover:text-blue-700 transition-colors duration-150">Courses</a>
+                    <a href="./pages/about.html"     class="hover:text-blue-700 transition-colors duration-150">About</a>
+                    <a href="./pages/community.html" class="hover:text-blue-700 transition-colors duration-150">Community</a>
+                    <a href="./pages/contact.html"   class="hover:text-blue-700 transition-colors duration-150">Contact</a>
+                </nav>
+
+                <!-- Search (xl+) -->
+                <div class="hidden xl:flex items-center gap-3">
+                    <input
+                        type="text"
+                        placeholder="Search courses..."
+                        class="border border-gray-200 rounded-full px-5 py-2.5 w-64 text-sm outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition">
+                    <button class="bg-blue-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-800 transition">
+                        Search
+                    </button>
+                </div>
+
+                <!-- Auth -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="./auth/login.html"  class="font-semibold text-blue-700 hover:text-blue-900 transition">Login</a>
+                    <a href="./auth/signup.html" class="bg-blue-700 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-800 transition">Sign Up</a>
+                </div>
+
+                <!-- Hamburger -->
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl text-slate-700 hover:text-blue-700 transition">☰</button>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 bg-black/50 hidden z-50">
+        <div class="bg-white w-80 h-full p-6 overflow-y-auto">
+            <div class="flex justify-between items-center mb-10">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center text-lg">🎓</div>
+                    <span class="text-xl font-extrabold text-blue-800">VAARADHI</span>
+                </div>
+                <button id="closeMenu" class="text-3xl text-gray-400 hover:text-gray-700">×</button>
+            </div>
+            <div class="flex flex-col gap-5 text-base font-medium text-slate-700">
+                <a href="index.html"              class="hover:text-blue-700 transition">Home</a>
+                <a href="./pages/courses.html"    class="hover:text-blue-700 transition">Courses</a>
+                <a href="./pages/about.html"      class="hover:text-blue-700 transition">About</a>
+                <a href="./pages/community.html"  class="hover:text-blue-700 transition">Community</a>
+                <a href="./pages/contact.html"    class="hover:text-blue-700 transition">Contact</a>
+                <hr class="border-slate-200">
+                <a href="./auth/login.html"  class="text-blue-700 font-semibold">Login</a>
+                <a href="./auth/signup.html" class="bg-blue-700 text-white text-center py-3 rounded-xl font-semibold hover:bg-blue-800 transition">Join Free</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════ -->
+    <section class="hero-bg py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+                <!-- Left -->
+                <div class="reveal">
+                    <span class="tag bg-blue-100 text-blue-700 mb-6">
+                        🚀 Job-ready learning for modern students
+                    </span>
+
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.08] mt-6 text-slate-900 tracking-tight">
+                        Empowering<br>
+                        <span class="text-blue-700">Education</span><br>
+                        Beyond<br>
+                        Classrooms
+                    </h1>
+
+                    <p class="text-lg text-gray-500 mt-7 leading-relaxed max-w-lg">
+                        Build in-demand skills with project-based training, certifications,
+                        mentorship and career support — all in one place.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mt-10">
+                        <a href="./pages/courses.html"
+                           class="bg-blue-700 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-800 transition hover:scale-105 shadow-lg shadow-blue-200">
+                            Explore Courses
+                        </a>
+                        <a href="./auth/signup.html"
+                           class="border-2 border-blue-200 text-blue-700 px-8 py-4 rounded-full font-semibold hover:bg-blue-50 hover:border-blue-400 transition">
+                            Join Free
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right -->
+                <div class="reveal" style="transition-delay:0.15s">
+                    <img
+                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&auto=format&fit=crop"
+                        loading="lazy"
+                        alt="Students learning together"
+                        class="w-full rounded-[40px] shadow-2xl object-cover aspect-[4/3]">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         STATS
+    ═══════════════════════════════════════ -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <div class="bg-slate-50 rounded-3xl p-8 text-center card-hover reveal">
+                    <h3 class="text-4xl font-extrabold text-blue-700">4+</h3>
+                    <p class="mt-3 text-gray-500 font-medium">Career Tracks</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-8 text-center card-hover reveal" style="transition-delay:.1s">
+                    <h3 class="text-4xl font-extrabold text-blue-700">100+</h3>
+                    <p class="mt-3 text-gray-500 font-medium">Real Projects</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-8 text-center card-hover reveal" style="transition-delay:.2s">
+                    <h3 class="text-4xl font-extrabold text-blue-700">500+</h3>
+                    <p class="mt-3 text-gray-500 font-medium">Certificates Issued</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-8 text-center card-hover reveal" style="transition-delay:.3s">
+                    <h3 class="text-4xl font-extrabold text-blue-700">Flexible</h3>
+                    <p class="mt-3 text-gray-500 font-medium">Learn Anytime</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         FEATURED COURSES
+    ═══════════════════════════════════════ -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center mb-16 reveal">
+                <span class="tag bg-blue-100 text-blue-700 mb-4">Find your direction</span>
+                <h2 class="text-5xl font-bold mt-4 text-slate-900">Featured Courses</h2>
+                <p class="mt-5 text-gray-500 text-lg">Industry-ready programs designed for real outcomes</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow card-hover reveal">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop"
+                             loading="lazy" alt="Full Stack Development"
+                             class="w-full h-56 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="tag bg-blue-600 text-white text-xs">Development</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Full Stack Development</h3>
+                        <p class="text-gray-400 text-sm mt-3 font-medium">React • Node.js • Spring Boot</p>
+                        <div class="flex justify-between items-center mt-6 pt-5 border-t border-slate-100">
+                            
+                            <a href="./pages/courses.html"
+                               class="bg-blue-700 text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-blue-800 transition">
+                                Enroll →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow card-hover reveal" style="transition-delay:.1s">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&auto=format&fit=crop"
+                             loading="lazy" alt="Data Analytics"
+                             class="w-full h-56 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="tag bg-emerald-600 text-white text-xs">Analytics</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Data Analytics</h3>
+                        <p class="text-gray-400 text-sm mt-3 font-medium">Excel • SQL • Power BI</p>
+                        <div class="flex justify-between items-center mt-6 pt-5 border-t border-slate-100">
+                           
+                            <a href="./pages/courses.html"
+                               class="bg-blue-700 text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-blue-800 transition">
+                                Enroll →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow card-hover reveal" style="transition-delay:.2s">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop"
+                             loading="lazy" alt="Artificial Intelligence"
+                             class="w-full h-56 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="tag bg-violet-600 text-white text-xs">AI & ML</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Artificial Intelligence</h3>
+                        <p class="text-gray-400 text-sm mt-3 font-medium">Python • ML • Deep Learning</p>
+                        <div class="flex justify-between items-center mt-6 pt-5 border-t border-slate-100">
+                            
+                            <a href="./pages/courses.html"
+                               class="bg-blue-700 text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-blue-800 transition">
+                                Enroll →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="./pages/courses.html"
+                   class="inline-flex items-center gap-2 border-2 border-blue-200 text-blue-700 px-8 py-3.5 rounded-full font-semibold hover:bg-blue-50 hover:border-blue-400 transition">
+                    Browse All Courses →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         WHY CHOOSE US
+    ═══════════════════════════════════════ -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center mb-16 reveal">
+                <span class="tag bg-blue-100 text-blue-700 mb-4">Why learners choose us</span>
+                <h2 class="text-5xl font-bold mt-4 text-slate-900">Everything you need to<br>start, stay consistent, and finish strong</h2>
+                <p class="mt-5 text-gray-500 text-lg max-w-xl mx-auto">Industry-focused education designed for real career growth.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <div class="bg-slate-50 rounded-3xl p-8 text-center card-hover reveal">
+                    <div class="text-5xl mb-5">🎯</div>
+                    <h3 class="font-bold text-xl text-slate-900">Career Focused</h3>
+                    <p class="mt-3 text-gray-500 text-sm leading-relaxed">Learn practical skills that employers actually need.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-8 text-center card-hover reveal" style="transition-delay:.1s">
+                    <div class="text-5xl mb-5">💻</div>
+                    <h3 class="font-bold text-xl text-slate-900">Project Based</h3>
+                    <p class="mt-3 text-gray-500 text-sm leading-relaxed">Build real-world projects that go in your portfolio.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-8 text-center card-hover reveal" style="transition-delay:.2s">
+                    <div class="text-5xl mb-5">🏆</div>
+                    <h3 class="font-bold text-xl text-slate-900">Certificates</h3>
+                    <p class="mt-3 text-gray-500 text-sm leading-relaxed">Earn industry-recognized completion credentials.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-8 text-center card-hover reveal" style="transition-delay:.3s">
+                    <div class="text-5xl mb-5">🤝</div>
+                    <h3 class="font-bold text-xl text-slate-900">Mentorship</h3>
+                    <p class="mt-3 text-gray-500 text-sm leading-relaxed">Learn directly from working industry experts.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         LEARNING TRACKS
+    ═══════════════════════════════════════ -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center mb-16 reveal">
+                <span class="tag bg-blue-100 text-blue-700 mb-4">Top Skill Paths</span>
+                <h2 class="text-5xl font-bold mt-4 text-slate-900">Learning Tracks</h2>
+                <p class="mt-5 text-gray-500 text-lg">Choose a focused program that matches your goals</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <div class="bg-white rounded-3xl p-8 shadow card-hover reveal group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
+                        🖥️
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Full Stack Development</h3>
+                    <p class="mt-3 text-gray-400 text-sm leading-relaxed">Frontend + Backend + Database</p>
+                    <a href="./pages/courses.html" class="mt-6 inline-flex text-blue-700 text-sm font-semibold hover:underline">Explore →</a>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow card-hover reveal group" style="transition-delay:.1s">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+                        📊
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Data Analytics</h3>
+                    <p class="mt-3 text-gray-400 text-sm leading-relaxed">Excel, SQL, Power BI</p>
+                    <a href="./pages/courses.html" class="mt-6 inline-flex text-blue-700 text-sm font-semibold hover:underline">Explore →</a>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow card-hover reveal group" style="transition-delay:.2s">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-100 flex items-center justify-center text-2xl mb-6 group-hover:bg-violet-600 group-hover:text-white transition-colors duration-300">
+                        🤖
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">AI &amp; ML</h3>
+                    <p class="mt-3 text-gray-400 text-sm leading-relaxed">Python, ML, Deep Learning</p>
+                    <a href="./pages/courses.html" class="mt-6 inline-flex text-blue-700 text-sm font-semibold hover:underline">Explore →</a>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow card-hover reveal group" style="transition-delay:.3s">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-100 flex items-center justify-center text-2xl mb-6 group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
+                        ☁️
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Cloud Computing</h3>
+                    <p class="mt-3 text-gray-400 text-sm leading-relaxed">AWS, Azure, DevOps</p>
+                    <a href="./pages/courses.html" class="mt-6 inline-flex text-blue-700 text-sm font-semibold hover:underline">Explore →</a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         HOW IT WORKS
+    ═══════════════════════════════════════ -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+
+            <div class="text-center mb-16 reveal">
+                <span class="tag bg-blue-100 text-blue-700 mb-4">How it works</span>
+                <h2 class="text-5xl font-bold mt-4 text-slate-900">Pick a course, build momentum,<br>earn your finish</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="text-center reveal">
+                    <div class="w-16 h-16 rounded-full bg-blue-700 text-white flex items-center justify-center text-2xl font-extrabold mx-auto mb-6 shadow-lg shadow-blue-200">01</div>
+                    <h3 class="text-xl font-bold text-slate-900">Browse</h3>
+                    <p class="mt-3 text-gray-500 text-sm leading-relaxed">Compare courses and choose the path that fits your goals.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay:.1s">
+                    <div class="w-16 h-16 rounded-full bg-blue-700 text-white flex items-center justify-center text-2xl font-extrabold mx-auto mb-6 shadow-lg shadow-blue-200">02</div>
+                    <h3 class="text-xl font-bold text-slate-900">Learn</h3>
+                    <p class="mt-3 text-gray-500 text-sm leading-relaxed">Move through lessons, notes, and guided progress tracking.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay:.2s">
+                    <div class="w-16 h-16 rounded-full bg-blue-700 text-white flex items-center justify-center text-2xl font-extrabold mx-auto mb-6 shadow-lg shadow-blue-200">03</div>
+                    <h3 class="text-xl font-bold text-slate-900">Earn</h3>
+                    <p class="mt-3 text-gray-500 text-sm leading-relaxed">Complete projects and assessments to unlock your achievement.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         TESTIMONIALS
+    ═══════════════════════════════════════ -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center mb-16 reveal">
+                <span class="tag bg-blue-100 text-blue-700 mb-4">What learners say</span>
+                <h2 class="text-5xl font-bold mt-4 text-slate-900">Success Stories</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="bg-white rounded-3xl p-8 shadow card-hover reveal">
+                    <div class="stars text-lg mb-5">★★★★★</div>
+                    <p class="text-gray-600 leading-relaxed italic">
+                        "The course flow is simple, clean, and easy to stay consistent with. Best decision I made."
+                    </p>
+                    <div class="flex items-center gap-4 mt-8">
+                        <img src="https://i.pravatar.cc/100?img=12" loading="lazy" alt="Mahesh"
+                             class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h3 class="font-bold text-slate-900">Mahesh</h3>
+                            <p class="text-gray-400 text-sm">Full Stack Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow card-hover reveal" style="transition-delay:.1s">
+                    <div class="stars text-lg mb-5">★★★★★</div>
+                    <p class="text-gray-600 leading-relaxed italic">
+                        "I liked seeing progress, deadlines, and projects in one single place. Helped me land my internship."
+                    </p>
+                    <div class="flex items-center gap-4 mt-8">
+                        <img src="https://i.pravatar.cc/100?img=32" loading="lazy" alt="Ravi"
+                             class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h3 class="font-bold text-slate-900">Ravi</h3>
+                            <p class="text-gray-400 text-sm">Data Analyst</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow card-hover reveal" style="transition-delay:.2s">
+                    <div class="stars text-lg mb-5">★★★★★</div>
+                    <p class="text-gray-600 leading-relaxed italic">
+                        "It feels closer to a real public learning platform. Amazing mentors and project-based learning."
+                    </p>
+                    <div class="flex items-center gap-4 mt-8">
+                        <img src="https://i.pravatar.cc/100?img=15" loading="lazy" alt="Anjali"
+                             class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h3 class="font-bold text-slate-900">Anjali</h3>
+                            <p class="text-gray-400 text-sm">AI Engineer</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         FAQ
+    ═══════════════════════════════════════ -->
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+
+            <div class="text-center mb-14 reveal">
+                <h2 class="text-5xl font-bold text-slate-900">Frequently Asked Questions</h2>
+                <p class="mt-5 text-gray-500 text-lg">Everything you need to know before you start.</p>
+            </div>
+
+            <div class="space-y-4">
+
+                <details class="bg-slate-50 rounded-2xl p-6 shadow-sm reveal group">
+                    <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+                        How do I enroll?
+                        <span class="faq-icon text-blue-600 text-xl font-light">+</span>
+                    </summary>
+                    <p class="mt-4 text-gray-500 leading-relaxed">
+                        Simply create a free account, browse the course catalog, and click Enroll on any course that interests you. You can start learning immediately after payment.
+                    </p>
+                </details>
+
+                <details class="bg-slate-50 rounded-2xl p-6 shadow-sm reveal group" style="transition-delay:.05s">
+                    <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+                        Do I get certificates?
+                        <span class="faq-icon text-blue-600 text-xl font-light">+</span>
+                    </summary>
+                    <p class="mt-4 text-gray-500 leading-relaxed">
+                        Yes. After successfully completing all modules, assignments, and the final project, you'll receive a shareable digital certificate recognized by industry partners.
+                    </p>
+                </details>
+
+                <details class="bg-slate-50 rounded-2xl p-6 shadow-sm reveal group" style="transition-delay:.1s">
+                    <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+                        Are classes live or recorded?
+                        <span class="faq-icon text-blue-600 text-xl font-light">+</span>
+                    </summary>
+                    <p class="mt-4 text-gray-500 leading-relaxed">
+                        We offer both live cohort-based sessions and recorded self-paced content. You can mix and match based on your schedule and learning style.
+                    </p>
+                </details>
+
+                <details class="bg-slate-50 rounded-2xl p-6 shadow-sm reveal group" style="transition-delay:.15s">
+                    <summary class="font-bold text-slate-900 cursor-pointer flex justify-between items-center">
+                        Is there a refund policy?
+                        <span class="faq-icon text-blue-600 text-xl font-light">+</span>
+                    </summary>
+                    <p class="mt-4 text-gray-500 leading-relaxed">
+                        We offer a 7-day full refund window if you're not satisfied. No questions asked — just reach out to our support team.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         CTA BANNER
+    ═══════════════════════════════════════ -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="bg-blue-700 rounded-[40px] p-12 md:p-16 text-center text-white relative overflow-hidden reveal">
+
+                <!-- decorative blob -->
+                <div class="absolute -top-20 -right-20 w-72 h-72 bg-blue-500 opacity-30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-blue-900 opacity-30 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">
+                        Start Your Learning Journey Today
+                    </h2>
+                    <p class="mt-6 text-xl text-blue-100 max-w-xl mx-auto">
+                        Join thousands of learners who are building their future with Vaaradhi.
+                    </p>
+                    <div class="mt-10 flex flex-wrap justify-center gap-4">
+                        <a href="./auth/signup.html"
+                           class="bg-white text-blue-700 px-8 py-4 rounded-full font-bold hover:bg-blue-50 transition shadow-lg">
+                            Join Free
+                        </a>
+                        <a href="./pages/courses.html"
+                           class="border-2 border-blue-300 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-600 transition">
+                            Explore Courses
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════ -->
+    <footer class="bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-6 py-20">
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-full bg-blue-900 flex items-center justify-center text-lg">🎓</div>
+                        <h3 class="text-2xl font-extrabold">VAARADHI LMS</h3>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Learn skills, build projects, earn certifications and grow your career with confidence.
+                    </p>
+                </div>
+
+                <!-- Courses -->
+                <div>
+                    <h4 class="font-semibold text-white mb-5">Courses</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="./pages/courses.html" class="hover:text-white transition">Full Stack Development</a></li>
+                        <li><a href="./pages/courses.html" class="hover:text-white transition">Data Analytics</a></li>
+                        <li><a href="./pages/courses.html" class="hover:text-white transition">AI &amp; Machine Learning</a></li>
+                        <li><a href="./pages/courses.html" class="hover:text-white transition">Cloud Computing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <h4 class="font-semibold text-white mb-5">Company</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="./pages/about.html"     class="hover:text-white transition">About</a></li>
+                        <li><a href="./pages/community.html" class="hover:text-white transition">Community</a></li>
+                        <li><a href="./pages/contact.html"   class="hover:text-white transition">Contact</a></li>
+                        <li><a href="./pages/contact.html"   class="hover:text-white transition">Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold text-white mb-5">Contact</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li>📍 Hyderabad, Telangana</li>
+                        <li>✉️ support@vaaradhi.com</li>
+                        <li>📞 +91 9876543210</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-800 mt-14 pt-8 text-center text-gray-500 text-sm">
+                © 2026 VAARADHI LMS. All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- ═══════════════════════════════════════
+         SCRIPTS
+    ═══════════════════════════════════════ -->
+    <script>
+
+        // ── Mobile Menu ──
+        const menuBtn   = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+
+        menuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+        closeMenu.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) mobileMenu.classList.add('hidden');
+        });
+
+        // ── Scroll Reveal ──
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    </script>
+
+</body>
+</html>
